@@ -10,7 +10,7 @@ export const metadata = {
     template: "%s | Camilo Gomez",
   },
   description:
-    "Camilo Valencia is a software engineering student building web applications with TypeScript, React, and Next.js while learning Python for backend development.",
+    "Camilo Gomez is a software engineering student building web applications with TypeScript, React, and Next.js while learning Python for backend development.",
   robots: {
     index: true,
     follow: true,
@@ -29,7 +29,7 @@ export const metadata = {
   openGraph: {
     title: "Camilo Gomez — Software Engineering",
     description:
-      "Software engineering portfolio for Camilo Valencia.",
+      "Software engineering portfolio for Camilo Gomez.",
     url: SITE_URL,
     siteName: "c6m1lo",
     images: [
