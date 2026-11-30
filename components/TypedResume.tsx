@@ -13,9 +13,10 @@ const skills = [
 ];
 
 const experience: { role: string; company: string; dates: string; description?: string }[] = [
+  { role: "Front End Developer", company: "", dates: "September 2026 – Present" },
   { role: "Spanish Data Annotation Specialist", company: "Uber AI Solutions", dates: "February 2026 – August 2026" },
   { role: "Clinical NLP Annotation Specialist", company: "Centific", dates: "June 2025 – August 2025" },
-  { role: "Medical Interpreter", company: "Propio Language Services", dates: "August 2024 – Present", description: "Facilitate accurate multilingual communication in high-accountability medical environments. Maintain confidentiality and accuracy while handling sensitive information. Communicate complex information clearly under time-sensitive conditions." },
+  { role: "Medical Interpreter", company: "Propio Language Services", dates: "August 2024 – January 2026", description: "Facilitate accurate multilingual communication in high-accountability medical environments. Maintain confidentiality and accuracy while handling sensitive information. Communicate complex information clearly under time-sensitive conditions." },
   { role: "Certified Medical Interpreter", company: "Kelly Services", dates: "January 2024 – July 2024", description: "Delivered real-time medical interpretation in virtual clinical environments. Supported communication, patient onboarding, and service issue resolution." },
 ];
 
@@ -136,12 +137,12 @@ export default function TypedResume() {
         <h2 id="professional-experience"><TypedText>Professional Experience</TypedText></h2>
         <div className="professional-resume-entries">
           {experience.map((item) => (
-            <article className="professional-resume-entry" key={item.company}>
+            <article className="professional-resume-entry" key={item.role + item.company}>
               <div className="professional-resume-entry-heading">
                 <h3><TypedText>{item.role}</TypedText></h3>
                 <span className="professional-resume-dates"><TypedText>{item.dates}</TypedText></span>
               </div>
-              <p className="professional-resume-company"><TypedText>{item.company}</TypedText></p>
+              {item.company && <p className="professional-resume-company"><TypedText>{item.company}</TypedText></p>}
               {item.description && <p><TypedText speedMultiplier={2}>{item.description}</TypedText></p>}
             </article>
           ))}
