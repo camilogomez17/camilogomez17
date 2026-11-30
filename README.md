@@ -1,31 +1,42 @@
-# Hi, I'm Camilo Gomez 👋
+# Camilo Gomez
+
+**Software Engineering Fellow | Medicine & Linguistics Background**
+
+New York, NY · [Portfolio](https://c6m1lo.com) · [LinkedIn](https://www.linkedin.com/in/camilogomezvalencia)
 
 ## About Me
 
-- Student at the [Marcy Lab School](https://www.marcylabschool.org/) studying to become a Software Engineer
-- Born in Pereira, Colombia → Raised in NJ/NYC → Currently in Queens, NY.
-- Outside of work I like to cook, work out, and read.
-- Let's connect via LinkedIn. (https://www.linkedin.com/in/camilogomezvalencia)
+I am a Software Engineering Fellow at [The Marcy Lab School](https://www.marcylabschool.org/), with an interdisciplinary background in medicine and linguistics.
 
-## Tech Stack:
+I am interested in building practical software that improves efficiency, solves real-world problems, and makes information more accessible. I was born in Pereira, Colombia, raised in New Jersey and New York City, and currently live in Queens, NY.
 
-- MERN
+## Technical Skills
 
-### Languages
+| Category | Technologies |
+| --- | --- |
+| Languages | JavaScript, TypeScript, Python |
+| Frontend | HTML, CSS, React, Next.js |
+| Backend | Node.js, Express |
+| Databases | MongoDB |
+| Tools & Platforms | Git, GitHub, Vercel |
 
-- JavaScript
-- HTML
-- CSS
-- TypeScript
-- Python
+## Featured Projects
 
-### Frameworks & Libraries
+| Project | Description |
+| --- | --- |
+| [Personal Portfolio](https://c6m1lo.com) | Personal website showcasing my work, resume, and software engineering projects. |
+| [Hotel BlueThree](https://github.com/camilogomez17/hotelBlueThree) | Bilingual hospitality website featuring room information, amenities, and reservation inquiries. |
+| Household App | Collaborative household management application for groceries, chores, and weekly meal planning. |
 
-- Node.js
-- React
-- Next.js
+## Education & Experience
 
-### Tools
+- **The Marcy Lab School** — Software Engineering Fellowship
+- **Medical Interpreting** — Experience connecting language and healthcare.
 
-- Git
-- GitHub
+## Outside of Engineering
+
+I enjoy cooking, working out, and reading.
+
+---
+
+[Portfolio](https://c6m1lo.com) · [LinkedIn](https://www.linkedin.com/in/camilogomezvalencia)
