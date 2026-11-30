@@ -12,9 +12,11 @@ const skills = [
   { label: "Languages", value: "English, Spanish" },
 ];
 
-const experience = [
+const experience: { role: string; company: string; dates: string; description?: string }[] = [
   { role: "Spanish Data Annotation Specialist", company: "Uber AI Solutions", dates: "February 2026 – August 2026" },
   { role: "Clinical NLP Annotation Specialist", company: "Centific", dates: "June 2025 – August 2025" },
+  { role: "Medical Interpreter", company: "Propio Language Services", dates: "August 2024 – Present", description: "Facilitate accurate multilingual communication in high-accountability medical environments. Maintain confidentiality and accuracy while handling sensitive information. Communicate complex information clearly under time-sensitive conditions." },
+  { role: "Certified Medical Interpreter", company: "Kelly Services", dates: "January 2024 – July 2024", description: "Delivered real-time medical interpretation in virtual clinical environments. Supported communication, patient onboarding, and service issue resolution." },
 ];
 
 type TypedTextProps = {
@@ -140,6 +142,7 @@ export default function TypedResume() {
                 <span className="professional-resume-dates"><TypedText>{item.dates}</TypedText></span>
               </div>
               <p className="professional-resume-company"><TypedText>{item.company}</TypedText></p>
+              {item.description && <p><TypedText speedMultiplier={2}>{item.description}</TypedText></p>}
             </article>
           ))}
         </div>
