@@ -67,14 +67,7 @@ function ScrambleText({ text, delay = 0 }: { text: string; delay?: number }) {
         return words;
       }, []).map((word, wordIndex) => word[0].value === " " ? " " : (
         <span key={wordIndex} style={{ display: "inline-block", maxWidth: "100%", overflowWrap: "anywhere" }}>
-        {word.map((character, index) => (
-        <span
-          className={`${styles.scrambleCharacter} ${character.settled ? styles.settled : ""}`}
-          key={index}
-        >
-          <GlitchCharacter character={character.value} />
-        </span>
-      ))}
+        <GlitchCharacter character={word.map(character => character.value).join("")} />
         </span>
       ))}
     </span>
