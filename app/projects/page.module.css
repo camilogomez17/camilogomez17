@@ -103,3 +103,24 @@
   .projectLink { opacity: 1; transform: none; animation: none; }
   .scrambleCharacter { transition: none; }
 }
+
+@media screen and (max-width: 720px) {
+  .page {
+    margin-inline: 0;
+    min-height: calc(100svh - var(--nav-height) - 18px);
+    padding: clamp(36px, 8svh, 72px) 8px 40px;
+  }
+  .content { min-width: 0; }
+  .heading { font-size: 14px; }
+  .projectList { gap: 12px; margin-top: 36px; }
+  .projectLink {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    font-size: 16px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
