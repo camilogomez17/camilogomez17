@@ -61,12 +61,20 @@ function ScrambleText({ text, delay = 0 }: { text: string; delay?: number }) {
 
   return (
     <span aria-hidden="true">
-      {rendered.map((character, index) => (
+      {rendered.reduce<{ value: string; settled: boolean }[][]>((words, character) => {
+        if (!words.length || character.value === " " || words[words.length - 1][0].value === " ") words.push([]);
+        words[words.length - 1].push(character);
+        return words;
+      }, []).map((word, wordIndex) => word[0].value === " " ? " " : (
+        <span key={wordIndex} style={{ display: "inline-block", maxWidth: "100%", overflowWrap: "anywhere" }}>
+        {word.map((character, index) => (
         <span
           className={`${styles.scrambleCharacter} ${character.settled ? styles.settled : ""}`}
           key={index}
         >
           <GlitchCharacter character={character.value} />
+        </span>
+      ))}
         </span>
       ))}
     </span>
