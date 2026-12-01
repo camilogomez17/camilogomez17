@@ -38,8 +38,8 @@ const profiles = {
       { label: "Languages", value: "English, Spanish" },
     ],
   },
-  "Chef": {
-    headline: "Line Cook / Prep Cook",
+  "Chef and Nutritionist": {
+    headline: "Line Cook / Prep Cook · Nutrition Enthusiast",
     summary: "Food service professional with experience in kitchen preparation, restaurant operations and beverage service across multiple culinary traditions.",
     experience: [
       { role: "Line Cook / Prep Cook", company: "KPOT Korean BBQ & Hot Pot", dates: "October 2025 – December 2025", description: "Worked in line cooking and food preparation in a Korean BBQ and hot pot restaurant." },
@@ -154,17 +154,35 @@ function TypedLinks() {
 export default function TypedResume() {
   const [category, setCategory] = useState<Profile>("Software Engineering");
   const { headline, summary, experience, skills } = profiles[category];
+  const [transitioning, setTransitioning] = useState(false);
+  useEffect(() => {
+    const categories = Object.keys(profiles) as Profile[];
+    let swap: number;
+    const interval = window.setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setTransitioning(!reduced);
+      swap = window.setTimeout(() => {
+        setCategory(previous => categories[(categories.indexOf(previous) + 1) % categories.length]);
+        setTransitioning(false);
+      }, reduced ? 0 : 420);
+    }, 10000);
+    return () => { window.clearInterval(interval); window.clearTimeout(swap); };
+  }, []);
   return (
     <main className="professional-resume" aria-label="Professional resume">
-      <nav aria-label="Resume categories" style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "24px" }}>
-        {(Object.keys(profiles) as Profile[]).map(option => (
-          <button key={option} type="button" aria-pressed={category === option} onClick={() => setCategory(option)}
-            style={{ font: "inherit", fontSize: "12px", minHeight: "44px", padding: "8px 12px", cursor: "pointer", border: "1px solid currentColor", background: category === option ? "#fff" : "transparent", color: category === option ? "#000" : "inherit" }}>
-            {option}
-          </button>
-        ))}
-      </nav>
-      <div key={category}>
+      <style>{`
+        @keyframes resume-category-glitch {
+          0%,100% { transform: none; filter: none; }
+          20% { transform: translate(-3px,2px); text-shadow: 3px 0 #ff52a8,-3px 0 #54ff99; }
+          40% { transform: translate(4px,-2px); filter: hue-rotate(90deg); opacity: .65; }
+          60% { transform: translate(-2px,1px); text-shadow: -3px 0 #7deaff,3px 0 #ff52a8; }
+          80% { transform: translate(2px,-1px); opacity: .8; }
+        }
+        .resume-category-transition { animation: resume-category-glitch 420ms steps(1,end); }
+        @media (prefers-reduced-motion: reduce) { .resume-category-transition { animation: none; } }
+      `}</style>
+      <div key={category} className={transitioning ? "resume-category-transition" : ""}>
       <header className="professional-resume-header">
         <h1><TypedText>Camilo Gomez</TypedText></h1>
         <p className="professional-resume-headline"><TypedText>{headline}</TypedText></p>
@@ -208,7 +226,7 @@ export default function TypedResume() {
       </section>
 
       <section className="professional-resume-section" aria-labelledby="professional-skills">
-        <h2 id="professional-skills"><TypedText>{category === "Chef" ? "Culinary Skills" : "Technical Skills"}</TypedText></h2>
+        <h2 id="professional-skills"><TypedText>{category === "Chef and Nutritionist" ? "Culinary Skills" : "Technical Skills"}</TypedText></h2>
         <dl className="professional-resume-skills">
           {skills.map((skill) => (
             <div className="professional-resume-skill" key={skill.label}>
