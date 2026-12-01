@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import GlitchCharacter from "./GlitchCharacter";
 
 const engineeringSkills = [
@@ -56,6 +56,8 @@ const profiles = {
 
 type Profile = keyof typeof profiles;
 
+const TypingEnabled = createContext(true);
+
 type TypedTextProps = {
   children: string;
   className?: string;
@@ -64,10 +66,12 @@ type TypedTextProps = {
 
 function TypedText({ children, className, speedMultiplier = 1 }: TypedTextProps) {
   const text = children;
-  const [visibleCount, setVisibleCount] = useState(0);
+  const typing = useContext(TypingEnabled);
+  const [visibleCount, setVisibleCount] = useState(() => typing ? 0 : text.length);
   const [wordsPerMinute] = useState(() => 70 + Math.floor(Math.random() * 31));
 
   useEffect(() => {
+    if (!typing) { setVisibleCount(text.length); return; }
     setVisibleCount(0);
     let index = 0;
     let timeoutId: number | undefined;
@@ -89,7 +93,7 @@ function TypedText({ children, className, speedMultiplier = 1 }: TypedTextProps)
         window.clearTimeout(timeoutId);
       }
     };
-  }, [text, wordsPerMinute, speedMultiplier]);
+  }, [text, wordsPerMinute, speedMultiplier, typing]);
 
   return (
     <span className={className} aria-label={text}>
@@ -111,11 +115,13 @@ const contactLinks = [
 ];
 
 function TypedLinks() {
+  const typing = useContext(TypingEnabled);
   const [visibleCount, setVisibleCount] = useState(0);
   const [wordsPerMinute] = useState(() => 70 + Math.floor(Math.random() * 31));
   const totalLength = contactLinks.reduce((sum, link) => sum + link.label.length, 0);
 
   useEffect(() => {
+    if (!typing) { setVisibleCount(totalLength); return; }
     let index = 0;
     const intervalId = window.setInterval(() => {
       index += 1;
@@ -124,7 +130,7 @@ function TypedLinks() {
     }, 12000 / wordsPerMinute);
 
     return () => window.clearInterval(intervalId);
-  }, [totalLength, wordsPerMinute]);
+  }, [totalLength, wordsPerMinute, typing]);
 
   let offset = 0;
 
@@ -133,7 +139,7 @@ function TypedLinks() {
       {contactLinks.map((link) => {
         const start = offset;
         offset += link.label.length;
-        const count = Math.max(0, Math.min(link.label.length, visibleCount - start));
+        const count = Math.max(0, Math.min(link.label.length, (typing ? visibleCount : totalLength) - start));
         return (
           <a
             href={link.href}
@@ -154,6 +160,7 @@ function TypedLinks() {
 export default function TypedResume() {
   const [category, setCategory] = useState<Profile>("Software Engineering");
   const { headline, summary, experience, skills } = profiles[category];
+  const [initialTyping, setInitialTyping] = useState(true);
   const [transitioning, setTransitioning] = useState(false);
   useEffect(() => {
     const categories = Object.keys(profiles) as Profile[];
@@ -163,6 +170,7 @@ export default function TypedResume() {
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       setTransitioning(!reduced);
       swap = window.setTimeout(() => {
+        setInitialTyping(false);
         setCategory(previous => categories[(categories.indexOf(previous) + 1) % categories.length]);
         setTransitioning(false);
       }, reduced ? 0 : 420);
@@ -182,6 +190,7 @@ export default function TypedResume() {
         .resume-category-transition { animation: resume-category-glitch 420ms steps(1,end); }
         @media (prefers-reduced-motion: reduce) { .resume-category-transition { animation: none; } }
       `}</style>
+      <TypingEnabled.Provider value={initialTyping}>
       <div key={category} className={transitioning ? "resume-category-transition" : ""}>
       <header className="professional-resume-header">
         <h1><TypedText>Camilo Gomez</TypedText></h1>
@@ -237,6 +246,7 @@ export default function TypedResume() {
         </dl>
       </section>
       </div>
+      </TypingEnabled.Provider>
     </main>
   );
 }
