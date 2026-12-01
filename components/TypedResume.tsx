@@ -1,7 +1,42 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import GlitchCharacter from "./GlitchCharacter";
+function MatrixCharacter({ character }: { character: string }) {
+  const [scrambled, setScrambled] = useState<string | null>(null);
+  const typing = useContext(TypingEnabled);
+  useEffect(() => {
+    setScrambled(null);
+    if (!character || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const glyphs = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZアイウエオカキクケコサシスセソ";
+    let timer: number;
+    let cancelled = false;
+    const run = () => {
+      const start = performance.now();
+      const duration = typing ? 220 : 450 + Math.random() * 300;
+      const tick = () => {
+        if (cancelled) return;
+        const progress = Math.min(1, (performance.now() - start) / duration);
+        if (progress === 1) {
+          setScrambled(null);
+          timer = window.setTimeout(run, 12000 + Math.random() * 28000);
+          return;
+        }
+        setScrambled(Array.from(character, (c, i) =>
+          /\s/.test(c) || i / character.length < progress ? c :
+          glyphs[Math.floor(Math.random() * glyphs.length)]
+        ).join(""));
+        timer = window.setTimeout(tick, 35 + Math.random() * 55);
+      };
+      tick();
+    };
+    timer = window.setTimeout(run, typing ? 12000 + Math.random() * 28000 : Math.random() * 180);
+    return () => { cancelled = true; window.clearTimeout(timer); };
+  }, [character, typing]);
+  return <span style={{ position: "relative" }} aria-hidden="true">
+    <span style={{ visibility: scrambled === null ? "visible" : "hidden" }}>{character}</span>
+    {scrambled !== null && <span style={{ position: "absolute", inset: 0, color: "#00FF41", fontFamily: "monospace", whiteSpace: "nowrap", overflow: "hidden" }}>{scrambled}</span>}
+  </span>;
+}
 
 const engineeringSkills = [
   { label: "Frontend", value: "HTML, CSS, JavaScript, TypeScript, React, Next.js" },
@@ -99,7 +134,7 @@ function TypedText({ children, className, speedMultiplier = 1 }: TypedTextProps)
     <span className={className} aria-label={text}>
       {text.slice(0, visibleCount).split(/(\s+)/).map((word, wordIndex) => /^\s+$/.test(word) ? word : (
         <span key={wordIndex} style={{ display: "inline-block", maxWidth: "100%", overflowWrap: "anywhere" }}>
-          <GlitchCharacter character={word} />
+          <MatrixCharacter character={word} />
         </span>
       ))}
       <span className="sr-only">{text.slice(visibleCount)}</span>
@@ -148,7 +183,7 @@ function TypedLinks() {
             rel={link.href.startsWith("mailto:") ? undefined : "noreferrer"}
             aria-label={link.label}
           >
-            <GlitchCharacter character={link.label.slice(0, count)} />
+            <MatrixCharacter character={link.label.slice(0, count)} />
             <span className="sr-only">{link.label.slice(count)}</span>
           </a>
         );
@@ -161,37 +196,19 @@ export default function TypedResume() {
   const [category, setCategory] = useState<Profile>("Software Engineering");
   const { headline, summary, experience, skills } = profiles[category];
   const [initialTyping, setInitialTyping] = useState(true);
-  const [transitioning, setTransitioning] = useState(false);
   useEffect(() => {
     const categories = Object.keys(profiles) as Profile[];
-    let swap: number;
     const interval = window.setInterval(() => {
       if (document.visibilityState !== "visible") return;
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      setTransitioning(!reduced);
-      swap = window.setTimeout(() => {
-        setInitialTyping(false);
-        setCategory(previous => categories[(categories.indexOf(previous) + 1) % categories.length]);
-        setTransitioning(false);
-      }, reduced ? 0 : 420);
+      setInitialTyping(false);
+      setCategory(previous => categories[(categories.indexOf(previous) + 1) % categories.length]);
     }, 17000);
-    return () => { window.clearInterval(interval); window.clearTimeout(swap); };
+    return () => { window.clearInterval(interval); };
   }, []);
   return (
     <main className="professional-resume" aria-label="Professional resume">
-      <style>{`
-        @keyframes resume-category-glitch {
-          0%,100% { transform: none; filter: none; }
-          20% { transform: translate(-3px,2px); text-shadow: 3px 0 #ff52a8,-3px 0 #54ff99; }
-          40% { transform: translate(4px,-2px); filter: hue-rotate(90deg); opacity: .65; }
-          60% { transform: translate(-2px,1px); text-shadow: -3px 0 #7deaff,3px 0 #ff52a8; }
-          80% { transform: translate(2px,-1px); opacity: .8; }
-        }
-        .resume-category-transition { animation: resume-category-glitch 420ms steps(1,end); }
-        @media (prefers-reduced-motion: reduce) { .resume-category-transition { animation: none; } }
-      `}</style>
       <TypingEnabled.Provider value={initialTyping}>
-      <div key={category} className={transitioning ? "resume-category-transition" : ""}>
+      <div key={category}>
       <header className="professional-resume-header">
         <h1><TypedText>Camilo Gomez</TypedText></h1>
         <p className="professional-resume-headline"><TypedText>{headline}</TypedText></p>
