@@ -59,7 +59,7 @@ function TypedText({ children, className, speedMultiplier = 1 }: TypedTextProps)
     <span className={className} aria-label={text}>
       {text.slice(0, visibleCount).split(/(\s+)/).map((word, wordIndex) => /^\s+$/.test(word) ? word : (
         <span key={wordIndex} style={{ display: "inline-block", maxWidth: "100%", overflowWrap: "anywhere" }}>
-          {Array.from(word).map((character, index) => <GlitchCharacter character={character} key={index} />)}
+          <GlitchCharacter character={word} />
         </span>
       ))}
       <span className="sr-only">{text.slice(visibleCount)}</span>
@@ -106,9 +106,7 @@ function TypedLinks() {
             rel={link.href.startsWith("mailto:") ? undefined : "noreferrer"}
             aria-label={link.label}
           >
-            {Array.from(link.label.slice(0, count)).map((character, index) => (
-              <GlitchCharacter character={character} key={`${index}-${character}`} />
-            ))}
+            <GlitchCharacter character={link.label.slice(0, count)} />
             <span className="sr-only">{link.label.slice(count)}</span>
           </a>
         );
