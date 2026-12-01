@@ -9,7 +9,7 @@ const projects = [
   { name: "Portfolio", href: "https://www.c6m1lo.com" },
   { name: "Python Agent", href: "https://m6spxjeqt2hf.run.agentplace.io" },
   { name: "Alexandra Valencia", href: "https://www.alexandravalencia.com/" },
-  { name: "Hotel BlueThree", href: "https://hotelbluethree.vercel.app/" },
+  { name: "Hotel BlueThree", href: "https://hotelbluethreechancay.com/" },
   { name: "Household", href: "https://householdapps.vercel.app/" },
   { name: "Medical Translation", href: "https://github.com/camilogomez17/medical-transcription-app" },
   { name: "NoNoise", href: "https://github.com/camilogomez17/noise_gate_mac" },
