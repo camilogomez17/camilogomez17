@@ -1789,3 +1789,27 @@ body:has(.professional-resume) .app-main > .content {
   .glitch-replacement { display: none !important; }
   .glitch-original.is-hidden { opacity: 1; }
 }
+
+/* Mobile portfolio layout */
+@media screen and (max-width: 720px) {
+  :root { --nav-height: 56px; --font-size-base: 14px; }
+  .content { padding-inline: 16px; min-width: 0; }
+  .top-nav-inner { gap: 10px; }
+  .nav-left { flex: 0 0 auto; }
+  .nav-links { flex: 1 1 auto; max-width: none; justify-content: flex-start; gap: 14px; }
+  .nav-link { font-size: 11px; min-height: 44px; }
+  .app-main { padding-bottom: 32px; }
+  .professional-resume { padding: 24px 18px; font-size: 14px; overflow-wrap: anywhere; }
+  .professional-resume-header h1 { font-size: clamp(25px, 7vw, 34px); }
+  .professional-resume-headline { font-size: 14px; }
+  .professional-resume-entry-heading { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .professional-resume-entry h3, .professional-resume-section > h2 { font-size: 14px; }
+  .professional-resume-dates, .professional-resume-company, .professional-resume-contact { font-size: 12px; }
+  .professional-resume-dates { text-align: left; }
+  .professional-resume-links { gap: 4px 16px; }
+  .professional-resume-links a, .footer-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .professional-resume-skill { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .professional-resume-entries, .professional-resume-entry, .professional-resume-skill > * { min-width: 0; }
+  .home-scroller { scroll-snap-type: none; }
+  .home-section { min-height: auto; }
+}
