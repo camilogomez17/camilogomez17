@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import GlitchCharacter from "./GlitchCharacter";
 
-const skills = [
+const engineeringSkills = [
   { label: "Frontend", value: "HTML, CSS, JavaScript, TypeScript, React, Next.js" },
   { label: "Backend", value: "Node.js, Express, Python," },
   { label: "Cloud & services", value: "Vercel, OAuth, Stripe, AWS" },
@@ -12,13 +12,49 @@ const skills = [
   { label: "Languages", value: "English, Spanish" },
 ];
 
-const experience: { role: string; company: string; dates: string; description?: string }[] = [
+const engineeringExperience: { role: string; company: string; dates: string; description?: string }[] = [
   { role: "Front End Developer", company: "", dates: "September 2026 – Present", description: "Develop responsive websites and web applications, translating client requirements into functional user interfaces." },
   { role: "Spanish Data Annotation Specialist", company: "Uber AI Solutions", dates: "February 2026 – August 2026", description: "Annotate Spanish-language data to support AI language understanding and data quality." },
   { role: "Clinical NLP Annotation Specialist", company: "Centific", dates: "June 2025 – August 2025", description: "Annotate clinical language data to support natural language processing in healthcare." },
   { role: "Medical Interpreter", company: "Propio Language Services", dates: "August 2024 – January 2026", description: "Facilitated accurate English–Spanish medical communication while preserving patient confidentiality." },
   { role: "Certified Medical Interpreter", company: "Kelly Services", dates: "January 2024 – July 2024", description: "Delivered real-time medical interpretation and supported patient onboarding and service issue resolution." },
 ];
+
+const profiles = {
+  "Software Engineering": {
+    headline: "Software Engineering Fellow",
+    summary: "Marcy Labs Software Engineering Fellow and front-end developer.",
+    experience: engineeringExperience,
+    skills: engineeringSkills,
+  },
+  "Medical Data Analytics": {
+    headline: "Clinical NLP & Medical Data Annotation Specialist",
+    summary: "Experience in clinical NLP annotation, Spanish-language AI data annotation and English–Spanish medical interpretation.",
+    experience: engineeringExperience.slice(1),
+    skills: [
+      { label: "Data", value: "Clinical NLP annotation, Spanish-language data annotation, quality assurance" },
+      { label: "Healthcare", value: "Medical terminology, medical interpretation, patient confidentiality" },
+      { label: "Programming", value: "Python, JavaScript" },
+      { label: "Languages", value: "English, Spanish" },
+    ],
+  },
+  "Chef": {
+    headline: "Line Cook / Prep Cook",
+    summary: "Food service professional with experience in kitchen preparation, restaurant operations and beverage service across multiple culinary traditions.",
+    experience: [
+      { role: "Line Cook / Prep Cook", company: "KPOT Korean BBQ & Hot Pot", dates: "October 2025 – December 2025", description: "Worked in line cooking and food preparation in a Korean BBQ and hot pot restaurant." },
+      { role: "Barista", company: "Gongcha Taiwan", dates: "July 2022 – September 2022", description: "Prepared beverages and supported customer service." },
+      { role: "Chipotle Crew Member", company: "Chipotle Mexican Grill", dates: "August 2020 – February 2021", description: "Supported food preparation and restaurant service." },
+    ],
+    skills: [
+      { label: "Kitchen", value: "Line cooking, food preparation, beverage preparation" },
+      { label: "Cuisines", value: "Colombian, Mexican, Ecuadorian, American, Italian, Korean, Japanese" },
+      { label: "Languages", value: "English, Spanish" },
+    ],
+  },
+};
+
+type Profile = keyof typeof profiles;
 
 type TypedTextProps = {
   children: string;
@@ -116,11 +152,22 @@ function TypedLinks() {
 }
 
 export default function TypedResume() {
+  const [category, setCategory] = useState<Profile>("Software Engineering");
+  const { headline, summary, experience, skills } = profiles[category];
   return (
     <main className="professional-resume" aria-label="Professional resume">
+      <nav aria-label="Resume categories" style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "24px" }}>
+        {(Object.keys(profiles) as Profile[]).map(option => (
+          <button key={option} type="button" aria-pressed={category === option} onClick={() => setCategory(option)}
+            style={{ font: "inherit", fontSize: "12px", minHeight: "44px", padding: "8px 12px", cursor: "pointer", border: "1px solid currentColor", background: category === option ? "#fff" : "transparent", color: category === option ? "#000" : "inherit" }}>
+            {option}
+          </button>
+        ))}
+      </nav>
+      <div key={category}>
       <header className="professional-resume-header">
         <h1><TypedText>Camilo Gomez</TypedText></h1>
-        <p className="professional-resume-headline"><TypedText>Software Engineering Fellow</TypedText></p>
+        <p className="professional-resume-headline"><TypedText>{headline}</TypedText></p>
         <div className="professional-resume-contact" aria-label="Contact information">
           <span><TypedText>New York, NY</TypedText></span>
           
@@ -130,7 +177,7 @@ export default function TypedResume() {
 
       <section className="professional-resume-section" aria-labelledby="professional-summary">
         <h2 id="professional-summary"><TypedText>Professional Summary</TypedText></h2>
-        <p><TypedText speedMultiplier={2}>Marcy Labs Software Engineering Fellow and front-end developer.</TypedText></p>
+        <p><TypedText speedMultiplier={2}>{summary}</TypedText></p>
       </section>
 
       <section className="professional-resume-section" aria-labelledby="professional-experience">
@@ -161,7 +208,7 @@ export default function TypedResume() {
       </section>
 
       <section className="professional-resume-section" aria-labelledby="professional-skills">
-        <h2 id="professional-skills"><TypedText>Technical Skills</TypedText></h2>
+        <h2 id="professional-skills"><TypedText>{category === "Chef" ? "Culinary Skills" : "Technical Skills"}</TypedText></h2>
         <dl className="professional-resume-skills">
           {skills.map((skill) => (
             <div className="professional-resume-skill" key={skill.label}>
@@ -171,6 +218,7 @@ export default function TypedResume() {
           ))}
         </dl>
       </section>
+      </div>
     </main>
   );
 }
