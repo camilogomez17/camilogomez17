@@ -24,7 +24,7 @@ const profiles = {
   "Software Engineering": {
     headline: "Software Engineering Fellow",
     summary: "Marcy Labs Software Engineering Fellow and front-end developer.",
-    experience: engineeringExperience,
+    experience: engineeringExperience.slice(0, 1),
     skills: engineeringSkills,
   },
   "Medical Data Analytics": {
