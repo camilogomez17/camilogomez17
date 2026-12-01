@@ -2,83 +2,32 @@
 
 import { useEffect, useState } from "react";
 
-const GLITCH_GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!<>[]{}?/\\|";
+const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!<>[]{}?/\\|";
 
-type GlitchCharacterProps = {
-  character: string;
-};
-
-type GlitchState = {
-  value: string;
-  phase: "green" | "white";
-} | null;
-
-export default function GlitchCharacter({ character }: GlitchCharacterProps) {
-  const [glitch, setGlitch] = useState<GlitchState>(null);
+export default function GlitchCharacter({ character: word }: { character: string }) {
+  const [glitch, setGlitch] = useState<string | null>(null);
 
   useEffect(() => {
-    if (character === " " || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let cancelled = false;
-    let startTimer: number | undefined;
-    let sequenceTimer: number | undefined;
-    let fadeTimer: number | undefined;
-    let resetTimer: number | undefined;
-
-    const randomGlyph = () =>
-      GLITCH_GLYPHS[Math.floor(Math.random() * GLITCH_GLYPHS.length)];
-
+    if (!word.trim()) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: number;
+    let reset: number;
     const schedule = () => {
-      startTimer = window.setTimeout(() => {
-        if (cancelled) return;
-
-        if (Math.random() < 0.03) {
-          let step = 0;
-          const showNextGlyph = () => {
-            if (cancelled) return;
-            setGlitch({ value: randomGlyph(), phase: "green" });
-            step += 1;
-
-            if (step < 4) {
-              sequenceTimer = window.setTimeout(showNextGlyph, 75);
-            } else {
-              fadeTimer = window.setTimeout(() => {
-                if (cancelled) return;
-                setGlitch((current) => current ? { ...current, phase: "white" } : null);
-                resetTimer = window.setTimeout(() => {
-                  if (cancelled) return;
-                  setGlitch(null);
-                  schedule();
-                }, 140);
-              }, 75);
-            }
-          };
-
-          showNextGlyph();
-        } else {
-          schedule();
-        }
-      }, 20000 + Math.floor(Math.random() * 40000));
+      timer = window.setTimeout(() => {
+        if (!motion.matches && document.visibilityState === "visible") {
+          setGlitch(Array.from(word, c => /\s/.test(c) ? c : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]).join(""));
+          reset = window.setTimeout(() => { setGlitch(null); schedule(); }, 420);
+        } else schedule();
+      }, 18000 + Math.random() * 90000);
     };
-
     schedule();
-    return () => {
-      cancelled = true;
-      if (startTimer !== undefined) window.clearTimeout(startTimer);
-      if (sequenceTimer !== undefined) window.clearTimeout(sequenceTimer);
-      if (fadeTimer !== undefined) window.clearTimeout(fadeTimer);
-      if (resetTimer !== undefined) window.clearTimeout(resetTimer);
-    };
-  }, [character]);
+    return () => { window.clearTimeout(timer); window.clearTimeout(reset); };
+  }, [word]);
 
   return (
-    <span className="glitch-character">
-      <span className={glitch ? "glitch-original is-hidden" : "glitch-original"}>{character}</span>
-      {glitch && (
-        <span className={`glitch-replacement glitch-${glitch.phase}`} aria-hidden="true">
-          {glitch.value}
-        </span>
-      )}
+    <span className="word-glitch">
+      <span className={glitch ? "word-glitch-original word-glitch-active" : "word-glitch-original"}>{word}</span>
+      {glitch && <span className="word-glitch-overlay" aria-hidden="true" data-glyphs={glitch}>{glitch}</span>}
     </span>
   );
 }
