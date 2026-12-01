@@ -166,7 +166,7 @@ export default function TypedResume() {
         setCategory(previous => categories[(categories.indexOf(previous) + 1) % categories.length]);
         setTransitioning(false);
       }, reduced ? 0 : 420);
-    }, 10000);
+    }, 17000);
     return () => { window.clearInterval(interval); window.clearTimeout(swap); };
   }, []);
   return (
