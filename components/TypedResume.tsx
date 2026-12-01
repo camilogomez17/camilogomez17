@@ -39,7 +39,7 @@ const profiles = {
     ],
   },
   "Chef and Nutritionist": {
-    headline: "Line Cook / Prep Cook · Nutrition Enthusiast",
+    headline: "Line Cook / Prep Cook · Nutritionist",
     summary: "Food service professional with experience in kitchen preparation, restaurant operations and beverage service across multiple culinary traditions.",
     experience: [
       { role: "Line Cook / Prep Cook", company: "KPOT Korean BBQ & Hot Pot", dates: "October 2025 – December 2025", description: "Worked in line cooking and food preparation in a Korean BBQ and hot pot restaurant." },
