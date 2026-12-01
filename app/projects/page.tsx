@@ -11,6 +11,8 @@ const projects = [
   { name: "Alexandra Valencia", href: "https://www.alexandravalencia.com/" },
   { name: "Hotel BlueThree", href: "https://hotelbluethree.vercel.app/" },
   { name: "Household App", href: "https://householdapps.vercel.app/" },
+  { name: "Medical Translation App", href: "https://github.com/camilogomez17/medical-transcription-app" },
+  { name: "NoNoise", href: "https://github.com/camilogomez17/noise_gate_mac" },
 ];
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!<>[]{}?/\\|";
