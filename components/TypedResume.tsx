@@ -39,7 +39,7 @@ const profiles = {
     ],
   },
   "Chef and Nutritionist": {
-    headline: "Line Cook / Prep Cook · Nutritionist",
+    headline: "Cook / Barista / Nutritionist",
     summary: "Food service professional with experience in kitchen preparation, restaurant operations and beverage service across multiple culinary traditions.",
     experience: [
       { role: "Line Cook / Prep Cook", company: "KPOT Korean BBQ & Hot Pot", dates: "October 2025 – December 2025", description: "Worked in line cooking and food preparation in a Korean BBQ and hot pot restaurant." },
@@ -225,6 +225,14 @@ export default function TypedResume() {
 
       <section className="professional-resume-section" aria-labelledby="professional-education">
         <h2 id="professional-education"><TypedText>Education</TypedText></h2>
+        {category === "Chef and Nutritionist" && (
+          <article className="professional-resume-entry">
+            <div className="professional-resume-entry-heading">
+              <h3><TypedText>International Sports Sciences Association (ISSA)</TypedText></h3>
+            </div>
+            <p className="professional-resume-company"><TypedText>Nutritionist Course</TypedText></p>
+          </article>
+        )}
         <article className="professional-resume-entry">
           <div className="professional-resume-entry-heading">
             <h3><TypedText>Marcy Labs</TypedText></h3>
