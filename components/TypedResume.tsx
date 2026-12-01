@@ -57,8 +57,10 @@ function TypedText({ children, className, speedMultiplier = 1 }: TypedTextProps)
 
   return (
     <span className={className} aria-label={text}>
-      {Array.from(text.slice(0, visibleCount)).map((character, index) => (
-        <GlitchCharacter character={character} key={`${index}-${character}`} />
+      {text.slice(0, visibleCount).split(/(\s+)/).map((word, wordIndex) => /^\s+$/.test(word) ? word : (
+        <span key={wordIndex} style={{ display: "inline-block", maxWidth: "100%", overflowWrap: "anywhere" }}>
+          {Array.from(word).map((character, index) => <GlitchCharacter character={character} key={index} />)}
+        </span>
       ))}
       <span className="sr-only">{text.slice(visibleCount)}</span>
     </span>
