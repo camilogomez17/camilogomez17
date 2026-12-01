@@ -13,11 +13,11 @@ const skills = [
 ];
 
 const experience: { role: string; company: string; dates: string; description?: string }[] = [
-  { role: "Front End Developer", company: "", dates: "September 2026 – Present" },
-  { role: "Spanish Data Annotation Specialist", company: "Uber AI Solutions", dates: "February 2026 – August 2026" },
-  { role: "Clinical NLP Annotation Specialist", company: "Centific", dates: "June 2025 – August 2025" },
-  { role: "Medical Interpreter", company: "Propio Language Services", dates: "August 2024 – January 2026", description: "Facilitate accurate multilingual communication in high-accountability medical environments. Maintain confidentiality and accuracy while handling sensitive information. Communicate complex information clearly under time-sensitive conditions." },
-  { role: "Certified Medical Interpreter", company: "Kelly Services", dates: "January 2024 – July 2024", description: "Delivered real-time medical interpretation in virtual clinical environments. Supported communication, patient onboarding, and service issue resolution." },
+  { role: "Front End Developer", company: "", dates: "September 2026 – Present", description: "Develop responsive websites and web applications, translating client requirements into functional user interfaces." },
+  { role: "Spanish Data Annotation Specialist", company: "Uber AI Solutions", dates: "February 2026 – August 2026", description: "Annotate Spanish-language data to support AI language understanding and data quality." },
+  { role: "Clinical NLP Annotation Specialist", company: "Centific", dates: "June 2025 – August 2025", description: "Annotate clinical language data to support natural language processing in healthcare." },
+  { role: "Medical Interpreter", company: "Propio Language Services", dates: "August 2024 – January 2026", description: "Facilitated accurate English–Spanish medical communication while preserving patient confidentiality." },
+  { role: "Certified Medical Interpreter", company: "Kelly Services", dates: "January 2024 – July 2024", description: "Delivered real-time medical interpretation and supported patient onboarding and service issue resolution." },
 ];
 
 type TypedTextProps = {
