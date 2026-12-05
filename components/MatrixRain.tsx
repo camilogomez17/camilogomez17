@@ -5,8 +5,6 @@ import { useEffect, useRef } from "react";
 const GLYPHS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZアイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン";
 
 export default function MatrixRain() {
-  const email = "mailto:c6m1lo@proton.me?subject=" + encodeURIComponent("Website inquiry") +
-    "&body=" + encodeURIComponent("Hey, I’d like to make a website, here’s the details.\r\n\r\nWebsite description:\r\nBudget:\r\nTimeframe:");
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -89,41 +87,6 @@ export default function MatrixRain() {
     <div className="matrix-home" aria-label="Animated falling green Matrix code">
       <canvas ref={canvasRef} className="matrix-canvas" aria-hidden="true" />
       <div className="matrix-vignette" aria-hidden="true" />
-      <div className="website-cta-position">
-        <a className="website-cta" href={email} aria-label="Email Camilo about a website">
-        </a>
-      </div>
-      <style jsx>{`
-        .website-cta-position {
-          position: absolute;
-          inset: 0;
-          display: grid;
-          place-items: center;
-          z-index: 2;
-          pointer-events: none;
-          padding: 16px;
-        }
-        .website-cta {
-          pointer-events: auto;
-          display: block;
-          background: #fff;
-          color: #000;
-          width: min(220px, 100%);
-          height: 52px;
-          cursor: pointer;
-          text-decoration: none;
-          border-radius: 0;
-          animation: website-hatch 1.25s cubic-bezier(.65,0,.25,1) both;
-        }
-        .website-cta:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
-        @keyframes website-hatch {
-          from { clip-path: inset(0 100% 0 0); }
-          to { clip-path: inset(0); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .website-cta { animation: none; }
-        }
-      `}</style>
     </div>
   );
 }
