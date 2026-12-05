@@ -1,24 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 const GLYPHS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZアイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン";
 
 export default function MatrixRain() {
-  const label = "CREATE MY WEBSITE";
-  const [decoded, setDecoded] = useState(label);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let frame = 0;
-    const timer = window.setInterval(() => {
-      frame++;
-      setDecoded(label.split("").map((char, index) =>
-        index < frame || char === " " ? char : GLYPHS[Math.floor(Math.random() * 36)]
-      ).join(""));
-      if (frame >= label.length) window.clearInterval(timer);
-    }, 85);
-    return () => window.clearInterval(timer);
-  }, []);
   const email = "mailto:c6m1lo@proton.me?subject=" + encodeURIComponent("Website inquiry") +
     "&body=" + encodeURIComponent("Hey, I’d like to make a website, here’s the details.\r\n\r\nWebsite description:\r\nBudget:\r\nTimeframe:");
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -104,8 +90,7 @@ export default function MatrixRain() {
       <canvas ref={canvasRef} className="matrix-canvas" aria-hidden="true" />
       <div className="matrix-vignette" aria-hidden="true" />
       <div className="website-cta-position">
-        <a className="website-cta" href={email} aria-label="Create my website — email inquiry">
-          <span aria-hidden="true">{decoded}</span>
+        <a className="website-cta" href={email} aria-label="Email Camilo about a website">
         </a>
       </div>
       <style jsx>{`
@@ -124,9 +109,8 @@ export default function MatrixRain() {
           background: #fff;
           color: #000;
           width: min(220px, 100%);
-          padding: 18px 12px;
-          text-align: center;
-          font: 14px "JetBrains Mono", monospace;
+          height: 52px;
+          cursor: pointer;
           text-decoration: none;
           border-radius: 0;
           animation: website-hatch 1.25s cubic-bezier(.65,0,.25,1) both;
