@@ -13,7 +13,7 @@ const projects = [
   { name: "Household", href: "https://householdapps.vercel.app/" },
   { name: "Medical Translation", href: "https://github.com/camilogomez17/medical-transcription-app" },
   { name: "NoNoise", href: "https://github.com/camilogomez17/noise_gate_mac" },
-  { name: "iProgram", href: "https://izurvive-global.vercel.app/" },
+  { name: "iProgram", href: "https://iprogram-nyc.vercel.app/" },
 ];
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!<>[]{}?/\\|";
