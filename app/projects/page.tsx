@@ -10,7 +10,8 @@ const projects = [
   { name: "Hotel BlueThree", href: "https://hotelbluethreechancay.com/" },
   { name: "Household", href: "https://householdapps.vercel.app/" },
   { name: "iProgram", href: "https://iprogram-nyc.vercel.app/" },
-  { name: "Blanco Mar Hotel", href: "https://hotel-blanco-mar.vercel.app/"}
+  { name: "Blanco Mar Hotel", href: "https://hotel-blanco-mar.vercel.app/"},
+  { name: "Marcy Notebook", href: "https://marcy-notebook.vercel.app/"}
 ];
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!<>[]{}?/\\|";
