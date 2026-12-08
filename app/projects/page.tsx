@@ -7,10 +7,10 @@ import GlitchCharacter from "../../components/GlitchCharacter";
 
 const projects = [
   { name: "Portfolio", href: "https://www.c6m1lo.com" },
-  { name: "Alexandra Valencia", href: "https://www.alexandravalencia.com/" },
   { name: "Hotel BlueThree", href: "https://hotelbluethreechancay.com/" },
   { name: "Household", href: "https://householdapps.vercel.app/" },
   { name: "iProgram", href: "https://iprogram-nyc.vercel.app/" },
+  { name: "Blanco Mar Hotel", href: "https://hotel-blanco-mar.vercel.app/"}
 ];
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!<>[]{}?/\\|";
