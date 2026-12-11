@@ -78,10 +78,10 @@ const profiles = {
     summary: "Food service professional with experience in kitchen preparation, restaurant operations and beverage service across multiple culinary traditions.",
     experience: [
       { role: "Line Cook / Prep Cook", company: "KPOT Korean BBQ & Hot Pot", dates: "2025", description: "Worked in line cooking and food preparation in a Korean BBQ and hot pot restaurant." },
-      { role: "Delivery Courier", company: "Uber Eats", dates: "2024–2025" },
+      { role: "Delivery Courier", company: "Uber Eats", dates: "2024–2025", description: "Picked up restaurant orders and delivered them to customers." },
       { role: "Barista", company: "Gongcha Taiwan", dates: "2022", description: "Prepared beverages and supported customer service." },
       { role: "Chipotle Crew Member", company: "Chipotle Mexican Grill", dates: "2020–2021", description: "Supported food preparation and restaurant service." },
-      { role: "Food Service", company: "Dairy Queen", dates: "2017–2018" },
+      { role: "Employee", company: "Dairy Queen", dates: "2017–2018", description: "Helped serve customers and supported daily store operations." },
     ],
     skills: [
       { label: "Kitchen", value: "Line cooking, food preparation, beverage preparation" },
