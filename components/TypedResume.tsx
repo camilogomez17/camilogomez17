@@ -48,11 +48,11 @@ const engineeringSkills = [
 ];
 
 const engineeringExperience: { role: string; company: string; dates: string; description?: string }[] = [
-  { role: "Front End Developer", company: "", dates: "September 2026 – Present", description: "Develop responsive websites and web applications, translating client requirements into functional user interfaces." },
-  { role: "Spanish Data Annotation Specialist", company: "Uber AI Solutions", dates: "February 2026 – August 2026", description: "Annotate Spanish-language data to support AI language understanding and data quality." },
-  { role: "Clinical NLP Annotation Specialist", company: "Centific", dates: "June 2025 – August 2025", description: "Annotate clinical language data to support natural language processing in healthcare." },
-  { role: "Medical Interpreter", company: "Propio Language Services", dates: "August 2024 – January 2026", description: "Facilitated accurate English–Spanish medical communication while preserving patient confidentiality." },
-  { role: "Certified Medical Interpreter", company: "Kelly Services", dates: "January 2024 – July 2024", description: "Delivered real-time medical interpretation and supported patient onboarding and service issue resolution." },
+  { role: "Front End Developer", company: "", dates: "2026–Present", description: "Develop responsive websites and web applications, translating client requirements into functional user interfaces." },
+  { role: "Spanish Data Annotation Specialist", company: "Uber AI Solutions", dates: "2026", description: "Annotate Spanish-language data to support AI language understanding and data quality." },
+  { role: "Clinical NLP Annotation Specialist", company: "Centific", dates: "2025", description: "Annotate clinical language data to support natural language processing in healthcare." },
+  { role: "Medical Interpreter", company: "Propio Language Services", dates: "2024–2026", description: "Facilitated accurate English–Spanish medical communication while preserving patient confidentiality." },
+  { role: "Certified Medical Interpreter", company: "Kelly Services", dates: "2024", description: "Delivered real-time medical interpretation and supported patient onboarding and service issue resolution." },
 ];
 
 const profiles = {
@@ -77,9 +77,11 @@ const profiles = {
     headline: "Cook / Barista / Nutritionist",
     summary: "Food service professional with experience in kitchen preparation, restaurant operations and beverage service across multiple culinary traditions.",
     experience: [
-      { role: "Line Cook / Prep Cook", company: "KPOT Korean BBQ & Hot Pot", dates: "October 2025 – December 2025", description: "Worked in line cooking and food preparation in a Korean BBQ and hot pot restaurant." },
-      { role: "Barista", company: "Gongcha Taiwan", dates: "July 2022 – September 2022", description: "Prepared beverages and supported customer service." },
-      { role: "Chipotle Crew Member", company: "Chipotle Mexican Grill", dates: "August 2020 – February 2021", description: "Supported food preparation and restaurant service." },
+      { role: "Line Cook / Prep Cook", company: "KPOT Korean BBQ & Hot Pot", dates: "2025", description: "Worked in line cooking and food preparation in a Korean BBQ and hot pot restaurant." },
+      { role: "Delivery Courier", company: "Uber Eats", dates: "2024–2025" },
+      { role: "Barista", company: "Gongcha Taiwan", dates: "2022", description: "Prepared beverages and supported customer service." },
+      { role: "Chipotle Crew Member", company: "Chipotle Mexican Grill", dates: "2020–2021", description: "Supported food preparation and restaurant service." },
+      { role: "Food Service", company: "Dairy Queen", dates: "2017–2018" },
     ],
     skills: [
       { label: "Kitchen", value: "Line cooking, food preparation, beverage preparation" },
