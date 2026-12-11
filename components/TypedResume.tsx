@@ -200,12 +200,24 @@ export default function TypedResume() {
   const [initialTyping, setInitialTyping] = useState(true);
   useEffect(() => {
     const categories = Object.keys(profiles) as Profile[];
-    const interval = window.setInterval(() => {
-      if (document.visibilityState !== "visible") return;
+    const move = (direction: number) => {
       setInitialTyping(false);
-      setCategory(previous => categories[(categories.indexOf(previous) + 1) % categories.length]);
-    }, 17000);
-    return () => { window.clearInterval(interval); };
+      setCategory(previous => {
+        const index = categories.indexOf(previous);
+        return categories[(index + direction + categories.length) % categories.length];
+      });
+    };
+
+    const handleClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.detail === 0 || event.button !== 0) return;
+      if (event.target instanceof Element && event.target.closest("a, button, input, select, textarea, [contenteditable]")) return;
+      if (window.getSelection()?.type === "Range") return;
+
+      move(event.clientX < window.innerWidth / 2 ? -1 : 1);
+    };
+
+    window.addEventListener("click", handleClick);
+    return () => window.removeEventListener("click", handleClick);
   }, []);
   return (
     <main className="professional-resume" aria-label="Professional resume">
