@@ -2,7 +2,7 @@
 
 **Software Engineering Fellow | Medicine & Linguistics Background**
 
-New York, NY · [Portfolio](https://c6m1lo.com) · [LinkedIn](https://www.linkedin.com/in/camilogomezvalencia)
+New York, NY · [Portfolio](https://c6m1lo.com)
 
 ## About Me
 
