@@ -144,56 +144,6 @@ function TypedText({ children, className, speedMultiplier = 1 }: TypedTextProps)
   );
 }
 
-const contactLinks = [
-  { label: "Email", href: "mailto:jgomezval@icloud.com" },
-  { label: "GitHub", href: "https://github.com/camilogomez17" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/camilogomezvalencia" },
-  { label: "WhatsApp", href: "https://wa.me/16467341542?s=p" },
-];
-
-function TypedLinks() {
-  const typing = useContext(TypingEnabled);
-  const [visibleCount, setVisibleCount] = useState(0);
-  const [wordsPerMinute] = useState(() => 70 + Math.floor(Math.random() * 31));
-  const totalLength = contactLinks.reduce((sum, link) => sum + link.label.length, 0);
-
-  useEffect(() => {
-    if (!typing) { setVisibleCount(totalLength); return; }
-    let index = 0;
-    const intervalId = window.setInterval(() => {
-      index += 1;
-      setVisibleCount(index);
-      if (index >= totalLength) window.clearInterval(intervalId);
-    }, 12000 / wordsPerMinute);
-
-    return () => window.clearInterval(intervalId);
-  }, [totalLength, wordsPerMinute, typing]);
-
-  let offset = 0;
-
-  return (
-    <div className="professional-resume-links">
-      {contactLinks.map((link) => {
-        const start = offset;
-        offset += link.label.length;
-        const count = Math.max(0, Math.min(link.label.length, (typing ? visibleCount : totalLength) - start));
-        return (
-          <a
-            href={link.href}
-            key={link.label}
-            target={link.href.startsWith("mailto:") ? undefined : "_blank"}
-            rel={link.href.startsWith("mailto:") ? undefined : "noreferrer"}
-            aria-label={link.label}
-          >
-            <MatrixCharacter character={link.label.slice(0, count)} />
-            <span className="sr-only">{link.label.slice(count)}</span>
-          </a>
-        );
-      })}
-    </div>
-  );
-}
-
 export default function TypedResume() {
   const [category, setCategory] = useState<Profile>("Software Engineering");
   const { headline, summary, experience, skills } = profiles[category];
@@ -226,11 +176,7 @@ export default function TypedResume() {
       <header className="professional-resume-header">
         <h1><TypedText>Camilo Gomez</TypedText></h1>
         <p className="professional-resume-headline"><TypedText>{headline}</TypedText></p>
-        <div className="professional-resume-contact" aria-label="Contact information">
-          <span><TypedText>New York, NY</TypedText></span>
-          
-          <TypedLinks />
-        </div>
+        <p className="professional-resume-contact"><TypedText>New York, NY</TypedText></p>
       </header>
 
       <section className="professional-resume-section" aria-labelledby="professional-summary">
