@@ -106,10 +106,15 @@ function TypedText({ children, className }: TypedTextProps) {
   const text = children;
   const progress = useContext(TypingProgress);
   const visibleCount = Math.floor(text.length * progress);
+  const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!<>[]{}?/";
+  const pending = progress > 0 && visibleCount < text.length
+    ? (/\s/.test(text[visibleCount]) ? text[visibleCount] : glyphs[(Math.floor(progress * 160) * 17 + visibleCount * 7) % glyphs.length])
+    : "";
+  const displayed = text.slice(0, visibleCount) + pending;
 
   return (
     <span className={className} aria-label={text}>
-      {text.slice(0, visibleCount).split(/(\s+)/).map((word, wordIndex) => /^\s+$/.test(word) ? word : (
+      {displayed.split(/(\s+)/).map((word, wordIndex) => /^\s+$/.test(word) ? word : (
         <span key={wordIndex} style={{ display: "inline-block", maxWidth: "100%", overflowWrap: "anywhere" }}>
           <MatrixCharacter character={word} />
         </span>
