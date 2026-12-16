@@ -1,6 +1,6 @@
 :global(body):has(.intro) {
   background: #000;
-  --ink: #39ff14;
+  --ink: #fff;
 }
 
 :global(body):has(.intro) :global(.app-main) {
@@ -9,7 +9,7 @@
 
 :global(body):has(.intro) :global(.top-nav) {
   background: #000;
-  border-color: #163d10;
+  border-color: #333;
 }
 
 :global(body):has(.intro) :global(.top-nav a),
@@ -70,6 +70,6 @@
 }
 
 .intro a:hover, .intro a:focus-visible {
-  color: #a0ff8e;
+  color: #fff;
   text-decoration-thickness: 2px;
 }
