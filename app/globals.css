@@ -1831,3 +1831,28 @@ body:has(.professional-resume) .app-main > .content {
   .word-glitch-overlay { display: none !important; }
   .word-glitch-active { opacity: 1; }
 }
+
+/* Center resume content consistently across all profiles and screen sizes. */
+.professional-resume {
+  text-align: center;
+  align-self: center;
+  box-sizing: border-box;
+}
+.professional-resume-contact,
+.professional-resume-entry-heading {
+  align-items: center;
+}
+.professional-resume-entry-heading {
+  flex-direction: column;
+  gap: 3px;
+}
+.professional-resume-dates {
+  text-align: center;
+}
+.professional-resume-skill {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+.professional-resume-links {
+  justify-content: center;
+}
