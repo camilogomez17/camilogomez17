@@ -1,6 +1,6 @@
 :global(body):has(.intro) {
-  background: white;
-  --ink: #00683d;
+  background: #000;
+  --ink: #39ff14;
 }
 
 :global(body):has(.intro) :global(.app-main) {
@@ -8,8 +8,8 @@
 }
 
 :global(body):has(.intro) :global(.top-nav) {
-  background: white;
-  border-color: #dceee3;
+  background: #000;
+  border-color: #163d10;
 }
 
 :global(body):has(.intro) :global(.top-nav a),
@@ -47,7 +47,7 @@
   width: .42em;
   height: .09em;
   margin-left: .08em;
-  background: #00ac62;
+  background: currentColor;
 }
 
 .intro p {
@@ -70,6 +70,6 @@
 }
 
 .intro a:hover, .intro a:focus-visible {
-  color: #004627;
+  color: #a0ff8e;
   text-decoration-thickness: 2px;
 }
