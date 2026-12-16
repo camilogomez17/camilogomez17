@@ -57,7 +57,7 @@
   opacity: 0;
   transform: translateY(13px);
   animation: arrive .7s cubic-bezier(.2,.7,.2,1) forwards;
-  animation-delay: calc(1.05s + var(--cascade-index) * .52s);
+  animation-delay: 0s;
   transition: color .2s ease;
 }
 .projectLink:hover,
