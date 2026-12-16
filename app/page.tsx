@@ -6,7 +6,7 @@ export const metadata = {
   description: "Camilo Gomez builds websites and web apps in New York City.",
 };
 
-export const viewport = { themeColor: "#ffffff" };
+export const viewport = { themeColor: "#000000" };
 
 const email = "jgomezval@icloud.com";
 
