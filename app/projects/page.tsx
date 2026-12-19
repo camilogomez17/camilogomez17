@@ -11,7 +11,9 @@ const projects = [
   { name: "Household", href: "https://householdapps.vercel.app/" },
   { name: "iProgram", href: "https://iprogram-nyc.vercel.app/" },
   { name: "Blanco Mar Hotel", href: "https://hotel-blanco-mar.vercel.app/"},
-  { name: "Marcy Notebook", href: "https://marcy-notebook.vercel.app/"}
+  { name: "Marcy Notebook", href: "https://marcy-notebook.vercel.app/"},
+  { name: "Calle 82 Nails and Beauty Spa", href: "https://calle-82-nails-and-beauty-spa.vercel.app/"},
+  { name: "Golden Tree Jewelry", href: "https://golden-tree-jewelry.vercel.app/"}
 ];
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!<>[]{}?/\\|";
