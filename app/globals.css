@@ -375,6 +375,7 @@ pre {
 }
 
 .nav-link {
+  text-decoration: none;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -389,28 +390,15 @@ pre {
   transition: color .18s ease;
 }
 
-.nav-link::after {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 1px;
-  background: #eee;
-  content: "";
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .18s ease;
-}
+
 
 .nav-link:hover,
 .nav-link:focus-visible {
+  text-decoration: none;
   color: #f5f5f5;
 }
 
-.nav-link:hover::after,
-.nav-link:focus-visible::after {
-  transform: scaleX(1);
-}
+
 
 @media (max-width: 720px) {
   :root {
@@ -1830,4 +1818,29 @@ body:has(.professional-resume) .app-main > .content {
 @media (prefers-reduced-motion: reduce), print {
   .word-glitch-overlay { display: none !important; }
   .word-glitch-active { opacity: 1; }
+}
+
+/* Center resume content consistently across all profiles and screen sizes. */
+.professional-resume {
+  text-align: center;
+  align-self: center;
+  box-sizing: border-box;
+}
+.professional-resume-contact,
+.professional-resume-entry-heading {
+  align-items: center;
+}
+.professional-resume-entry-heading {
+  flex-direction: column;
+  gap: 3px;
+}
+.professional-resume-dates {
+  text-align: center;
+}
+.professional-resume-skill {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+.professional-resume-links {
+  justify-content: center;
 }

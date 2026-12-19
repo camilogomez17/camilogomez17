@@ -94,47 +94,27 @@ const profiles = {
 type Profile = keyof typeof profiles;
 
 const TypingEnabled = createContext(true);
+const TypingProgress = createContext(1);
+const TYPING_DURATION_MS = 4000;
 
 type TypedTextProps = {
   children: string;
   className?: string;
-  speedMultiplier?: number;
 };
 
-function TypedText({ children, className, speedMultiplier = 1 }: TypedTextProps) {
+function TypedText({ children, className }: TypedTextProps) {
   const text = children;
-  const typing = useContext(TypingEnabled);
-  const [visibleCount, setVisibleCount] = useState(() => typing ? 0 : text.length);
-  const [wordsPerMinute] = useState(() => 70 + Math.floor(Math.random() * 31));
-
-  useEffect(() => {
-    if (!typing) { setVisibleCount(text.length); return; }
-    setVisibleCount(0);
-    let index = 0;
-    let timeoutId: number | undefined;
-
-    const typeNextCharacter = () => {
-      index += 1;
-      setVisibleCount(index);
-      if (index < text.length) {
-        timeoutId = window.setTimeout(typeNextCharacter, 12000 / (wordsPerMinute * speedMultiplier));
-      }
-    };
-
-    if (text.length > 0) {
-      timeoutId = window.setTimeout(typeNextCharacter, 12000 / (wordsPerMinute * speedMultiplier));
-    }
-
-    return () => {
-      if (timeoutId !== undefined) {
-        window.clearTimeout(timeoutId);
-      }
-    };
-  }, [text, wordsPerMinute, speedMultiplier, typing]);
+  const progress = useContext(TypingProgress);
+  const visibleCount = Math.floor(text.length * progress);
+  const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!<>[]{}?/";
+  const pending = progress > 0 && visibleCount < text.length
+    ? (/\s/.test(text[visibleCount]) ? text[visibleCount] : glyphs[(Math.floor(progress * 160) * 17 + visibleCount * 7) % glyphs.length])
+    : "";
+  const displayed = text.slice(0, visibleCount) + pending;
 
   return (
     <span className={className} aria-label={text}>
-      {text.slice(0, visibleCount).split(/(\s+)/).map((word, wordIndex) => /^\s+$/.test(word) ? word : (
+      {displayed.split(/(\s+)/).map((word, wordIndex) => /^\s+$/.test(word) ? word : (
         <span key={wordIndex} style={{ display: "inline-block", maxWidth: "100%", overflowWrap: "anywhere" }}>
           <MatrixCharacter character={word} />
         </span>
@@ -144,60 +124,27 @@ function TypedText({ children, className, speedMultiplier = 1 }: TypedTextProps)
   );
 }
 
-const contactLinks = [
-  { label: "Email", href: "mailto:jgomezval@icloud.com" },
-  { label: "GitHub", href: "https://github.com/camilogomez17" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/camilogomezvalencia" },
-  { label: "WhatsApp", href: "https://wa.me/16467341542?s=p" },
-];
-
-function TypedLinks() {
-  const typing = useContext(TypingEnabled);
-  const [visibleCount, setVisibleCount] = useState(0);
-  const [wordsPerMinute] = useState(() => 70 + Math.floor(Math.random() * 31));
-  const totalLength = contactLinks.reduce((sum, link) => sum + link.label.length, 0);
-
-  useEffect(() => {
-    if (!typing) { setVisibleCount(totalLength); return; }
-    let index = 0;
-    const intervalId = window.setInterval(() => {
-      index += 1;
-      setVisibleCount(index);
-      if (index >= totalLength) window.clearInterval(intervalId);
-    }, 12000 / wordsPerMinute);
-
-    return () => window.clearInterval(intervalId);
-  }, [totalLength, wordsPerMinute, typing]);
-
-  let offset = 0;
-
-  return (
-    <div className="professional-resume-links">
-      {contactLinks.map((link) => {
-        const start = offset;
-        offset += link.label.length;
-        const count = Math.max(0, Math.min(link.label.length, (typing ? visibleCount : totalLength) - start));
-        return (
-          <a
-            href={link.href}
-            key={link.label}
-            target={link.href.startsWith("mailto:") ? undefined : "_blank"}
-            rel={link.href.startsWith("mailto:") ? undefined : "noreferrer"}
-            aria-label={link.label}
-          >
-            <MatrixCharacter character={link.label.slice(0, count)} />
-            <span className="sr-only">{link.label.slice(count)}</span>
-          </a>
-        );
-      })}
-    </div>
-  );
-}
-
 export default function TypedResume() {
   const [category, setCategory] = useState<Profile>("Software Engineering");
   const { headline, summary, experience, skills } = profiles[category];
   const [initialTyping, setInitialTyping] = useState(true);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    if (!initialTyping || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setProgress(1);
+      return;
+    }
+    const start = performance.now();
+    let frame: number;
+    const tick = (now: number) => {
+      const next = Math.min(1, Math.max(0, (now - start) / TYPING_DURATION_MS));
+      setProgress(next);
+      if (next < 1) frame = window.requestAnimationFrame(tick);
+    };
+    frame = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(frame);
+  }, [initialTyping]);
   useEffect(() => {
     const categories = Object.keys(profiles) as Profile[];
     const move = (direction: number) => {
@@ -222,20 +169,17 @@ export default function TypedResume() {
   return (
     <main className="professional-resume" aria-label="Professional resume">
       <TypingEnabled.Provider value={initialTyping}>
+      <TypingProgress.Provider value={initialTyping ? progress : 1}>
       <div key={category}>
       <header className="professional-resume-header">
         <h1><TypedText>Camilo Gomez</TypedText></h1>
         <p className="professional-resume-headline"><TypedText>{headline}</TypedText></p>
-        <div className="professional-resume-contact" aria-label="Contact information">
-          <span><TypedText>New York, NY</TypedText></span>
-          
-          <TypedLinks />
-        </div>
+        <p className="professional-resume-contact"><TypedText>New York, NY</TypedText></p>
       </header>
 
       <section className="professional-resume-section" aria-labelledby="professional-summary">
         <h2 id="professional-summary"><TypedText>Professional Summary</TypedText></h2>
-        <p><TypedText speedMultiplier={2}>{summary}</TypedText></p>
+        <p><TypedText>{summary}</TypedText></p>
       </section>
 
       <section className="professional-resume-section" aria-labelledby="professional-experience">
@@ -248,7 +192,7 @@ export default function TypedResume() {
                 <span className="professional-resume-dates"><TypedText>{item.dates}</TypedText></span>
               </div>
               {item.company && <p className="professional-resume-company"><TypedText>{item.company}</TypedText></p>}
-              {item.description && <p><TypedText speedMultiplier={2}>{item.description}</TypedText></p>}
+              {item.description && <p><TypedText>{item.description}</TypedText></p>}
             </article>
           ))}
         </div>
@@ -285,6 +229,7 @@ export default function TypedResume() {
         </dl>
       </section>
       </div>
+      </TypingProgress.Provider>
       </TypingEnabled.Provider>
     </main>
   );

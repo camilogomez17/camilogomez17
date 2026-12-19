@@ -18,47 +18,13 @@ const projects = [
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!<>[]{}?/\\|";
 
-function ScrambleText({ text, delay = 0 }: { text: string; delay?: number }) {
-  const [rendered, setRendered] = useState<{ value: string; settled: boolean }[]>([]);
-
-  useEffect(() => {
-    let cancelled = false;
-    const pause = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
-
-    async function animate() {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        setRendered(Array.from(text, (value) => ({ value, settled: true })));
-        return;
-      }
-
-      await pause(delay);
-      let output: { value: string; settled: boolean }[] = [];
-
-      for (const character of text) {
-        if (cancelled) return;
-        if (character === " ") {
-          output = [...output, { value: character, settled: true }];
-          setRendered(output);
-          continue;
-        }
-
-        const changes = 2 + Math.floor(Math.random() * 6);
-        for (let i = 0; i < changes; i += 1) {
-          if (cancelled) return;
-          const glyph = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-          setRendered([...output, { value: glyph, settled: false }]);
-          await pause(24 + Math.floor(Math.random() * 34));
-        }
-
-        output = [...output, { value: character, settled: true }];
-        setRendered(output);
-        await pause(34);
-      }
-    }
-
-    animate();
-    return () => { cancelled = true; };
-  }, [text, delay]);
+function ScrambleText({ text, progress }: { text: string; progress: number }) {
+  const position = text.length * progress;
+  const count = Math.floor(position);
+  const rendered = Array.from(text.slice(0, count), value => ({ value, settled: true }));
+  if (progress > 0 && count < text.length) {
+    rendered.push({ value: text[count] === " " ? " " : GLYPHS[(Math.floor(progress * 160) * 17 + count * 7) % GLYPHS.length], settled: false });
+  }
 
   return (
     <span aria-hidden="true">
@@ -76,15 +42,28 @@ function ScrambleText({ text, delay = 0 }: { text: string; delay?: number }) {
 }
 
 export default function ProjectsPage() {
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setProgress(1); return; }
+    const start = performance.now();
+    let frame: number;
+    const tick = (now: number) => {
+      const next = Math.min(1, Math.max(0, (now - start) / 4000));
+      setProgress(next);
+      if (next < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, []);
   return (
     <main className={styles.page}>
       <section className={styles.content} aria-labelledby="projects-title">
         <h1 id="projects-title" className={styles.heading}>
           <span className={styles.screenReaderOnly}>PROJECTS</span>
-          <ScrambleText text="PROJECTS" delay={220} />
+          <ScrambleText text="PROJECTS" progress={progress} />
         </h1>
         <nav className={styles.projectList} aria-label="Projects">
-          {projects.map((project, index) => (
+          {projects.map((project) => (
             <Link
               className={styles.projectLink}
               href={project.href}
@@ -92,9 +71,8 @@ export default function ProjectsPage() {
               target="_blank"
               rel="noreferrer"
               aria-label={project.name}
-              style={{ "--cascade-index": index } as CSSProperties & { "--cascade-index": number }}
             >
-              <ScrambleText text={project.name} delay={1050 + index * 520} />
+              <ScrambleText text={project.name} progress={progress} />
             </Link>
           ))}
         </nav>
