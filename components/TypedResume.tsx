@@ -53,6 +53,7 @@ const engineeringExperience: { role: string; company: string; dates: string; des
   { role: "Clinical NLP Annotation Specialist", company: "Centific", dates: "2025", description: "Annotate clinical language data to support natural language processing in healthcare." },
   { role: "Medical Interpreter", company: "Propio Language Services", dates: "2024–2026", description: "Facilitated accurate English–Spanish medical communication while preserving patient confidentiality." },
   { role: "Certified Medical Interpreter", company: "Kelly Services", dates: "2024", description: "Delivered real-time medical interpretation and supported patient onboarding and service issue resolution." },
+  { role: "Freelance Medical Interpreter", company: "Self-employed", dates: "2023", description: "Provided English–Spanish medical interpretation services." },
 ];
 
 const profiles = {
