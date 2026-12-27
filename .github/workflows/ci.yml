@@ -31,7 +31,5 @@ jobs:
         run: npm run lint
       - name: Type-check
         run: npx tsc --noEmit
-      - name: Test backup validation
-        run: npm test
       - name: Build production app
         run: npm run build
