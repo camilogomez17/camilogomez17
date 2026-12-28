@@ -74,7 +74,7 @@ export default function Reveal({ text, delay }: { text: string; delay: number })
   return (
     <>
       <span className="sr-only">{text}</span>
-      <span aria-hidden="true" ref={ref} style={{ whiteSpace: "pre" }}>{text}</span>
+      <span aria-hidden="true" ref={ref} className="whitespace-pre">{text}</span>
     </>
   );
 }

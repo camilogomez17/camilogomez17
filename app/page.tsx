@@ -1,23 +1,42 @@
 import Reveal from "./Reveal";
-import styles from "./intro.module.css";
 
 export const metadata = {
   title: "Web Developer",
   description: "Camilo Gomez builds websites and web apps in New York City.",
 };
 
-export const viewport = { themeColor: "#000000" };
-
 const email = "jgomezval@icloud.com";
 
 export default function HomePage() {
   return (
-    <section className={styles.intro} aria-labelledby="intro-name">
-      <h1 id="intro-name"><Reveal text="Camilo Gomez" delay={0} /></h1>
-      <p><Reveal text="I build websites and web apps." delay={290} /></p>
-      <a href={`mailto:${email}`}>
+    <section
+      aria-labelledby="intro-name"
+      className="flex min-h-svh flex-col items-start justify-center py-12 [font-variant-ligatures:none]"
+    >
+      <h1
+        id="intro-name"
+        className="text-[min(12vw,7.5rem)] leading-[1.1] font-bold tracking-[-0.07em]"
+      >
+        <Reveal text="Camilo Gomez" delay={0} />
+        <span
+          aria-hidden="true"
+          className="ml-[0.08em] inline-block h-[0.09em] w-[0.42em] bg-current motion-safe:animate-pulse motion-safe:[animation-duration:850ms] motion-safe:[animation-iteration-count:5] motion-safe:[animation-timing-function:step-end]"
+        />
+      </h1>
+      <p className="mt-5 mb-10 text-[min(4.55vw,1.65rem)] leading-[1.55] tracking-[-0.035em]">
+        <Reveal text="I build websites and web apps." delay={290} />
+      </p>
+      <a
+        href={`mailto:${email}`}
+        className="group inline-flex min-h-11 items-center gap-[0.65em] text-[min(4vw,1.1rem)] underline underline-offset-[0.32em] hover:decoration-2 focus-visible:decoration-2"
+      >
         <Reveal text={email} delay={740} />
-        <span aria-hidden="true">↗</span>
+        <span
+          aria-hidden="true"
+          className="motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1 motion-safe:group-focus-visible:translate-x-1 motion-safe:group-focus-visible:-translate-y-1"
+        >
+          ↗
+        </span>
       </a>
     </section>
   );

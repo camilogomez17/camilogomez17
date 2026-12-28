@@ -1,6 +1,6 @@
 import "./globals.css";
 
-import Link from "next/link";
+
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.c6m1lo.com";
 
 export const metadata = {
@@ -25,7 +25,7 @@ export const metadata = {
   icons: {
     icon: "/favicon.ico",
   },
-  keywords: ["Camilo Gomez", "software engineering", "resume", "TypeScript", "React", "Python"],
+  keywords: ["Camilo Gomez", "software engineering", "TypeScript", "React", "Python"],
   openGraph: {
     title: "Camilo Gomez — Software Engineering",
     description:
@@ -49,7 +49,7 @@ export const viewport = {
   themeColor: "#000000",
 };
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -69,31 +69,8 @@ export default function RootLayout({ children }) {
           crossOrigin="anonymous"
         ></script>
       </head>
-      <body>
-        <a className="skip-link" href="#main-content">
-          Skip to content
-        </a>
-
-        <nav className="top-nav" aria-label="Primary">
-          <div className="content top-nav-inner">
-            <Link className="nav-brand" href="/" aria-label="c6m1lo home">c6m1lo<span aria-hidden="true">/</span></Link>
-            <div className="nav-links">
-              <Link className="nav-link" href="/">
-                Home
-              </Link>
-              <Link className="nav-link" href="/resume">
-                Resume
-              </Link>
-              <Link className="nav-link" href="/projects">
-                Projects
-              </Link>
-            </div>
-          </div>
-        </nav>
-
-        <main id="main-content" className="app-main" tabIndex={-1}>
-          <div className="content">{children}</div>
-        </main>
+      <body className="bg-black text-white font-['JetBrains_Mono',monospace]">
+        <main className="mx-auto w-[88%] max-w-[860px]">{children}</main>
       </body>
     </html>
   );
