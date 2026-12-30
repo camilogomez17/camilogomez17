@@ -1,3 +1,4 @@
+import DiscordSwipe from "./DiscordSwipe";
 import { profile } from "./profile";
 import Reveal from "./Reveal";
 
@@ -13,7 +14,7 @@ export default function HomePage() {
   return (
     <section
       aria-labelledby="intro-name"
-      className="flex min-h-svh flex-col items-start justify-center py-12 [font-variant-ligatures:none]"
+      className="relative flex min-h-svh flex-col items-start justify-center py-24 [font-variant-ligatures:none]"
     >
       <script
         type="application/ld+json"
@@ -52,6 +53,7 @@ export default function HomePage() {
           ↗
         </span>
       </a>
+      <DiscordSwipe />
     </section>
   );
 }
