@@ -1,7 +1,8 @@
 import "./globals.css";
+import { JetBrains_Mono } from "next/font/google";
 
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.c6m1lo.com";
+const mono = JetBrains_Mono({ subsets: ["latin"], display: "swap" });
+const SITE_URL = "https://c6m1lo.com";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -53,23 +54,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap"
-          rel="stylesheet"
-        />
+        <link rel="alternate" type="text/markdown" href="/index.md" />
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9659879669905345"
           crossOrigin="anonymous"
         ></script>
       </head>
-      <body className="bg-black text-white font-['JetBrains_Mono',monospace]">
+      <body className={`bg-black text-white ${mono.className}`}>
         <main className="mx-auto w-[88%] max-w-[860px]">{children}</main>
       </body>
     </html>

@@ -1,6 +1,7 @@
 import Reveal from "./Reveal";
 
 export const metadata = {
+  alternates: { canonical: "/" },
   title: "Web Developer",
   description: "Camilo Gomez builds websites and web apps in New York City.",
 };
@@ -13,6 +14,18 @@ export default function HomePage() {
       aria-labelledby="intro-name"
       className="flex min-h-svh flex-col items-start justify-center py-12 [font-variant-ligatures:none]"
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Camilo Gomez",
+          jobTitle: "Web Developer",
+          url: "https://c6m1lo.com/",
+          description: metadata.description,
+          email,
+        }) }}
+      />
       <h1
         id="intro-name"
         className="text-[min(12vw,7.5rem)] leading-[1.1] font-bold tracking-[-0.07em]"
