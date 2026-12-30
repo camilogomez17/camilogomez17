@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
         source: "/",
         headers: [
           { key: "Vary", value: "Accept" },
-          { key: "Link", value: '</index.md>; rel="alternate"; type="text/markdown"' },
+          { key: "Link", value: '</index.md>; rel="alternate"; type="text/markdown", </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json", </openapi.json>; rel="service-desc"; type="application/json"' },
         ],
       },
       {

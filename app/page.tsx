@@ -1,12 +1,13 @@
+import { profile } from "./profile";
 import Reveal from "./Reveal";
 
 export const metadata = {
   alternates: { canonical: "/" },
   title: "Web Developer",
-  description: "Camilo Gomez builds websites and web apps in New York City.",
+  description: profile.description,
 };
 
-const email = "jgomezval@icloud.com";
+const { email } = profile;
 
 export default function HomePage() {
   return (
@@ -19,10 +20,10 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Person",
-          name: "Camilo Gomez",
-          jobTitle: "Web Developer",
-          url: "https://c6m1lo.com/",
-          description: metadata.description,
+          name: profile.name,
+          jobTitle: profile.jobTitle,
+          url: profile.url,
+          description: profile.description,
           email,
         }) }}
       />
@@ -30,7 +31,7 @@ export default function HomePage() {
         id="intro-name"
         className="text-[min(12vw,7.5rem)] leading-[1.1] font-bold tracking-[-0.07em]"
       >
-        <Reveal text="Camilo Gomez" delay={0} />
+        <Reveal text={profile.name} delay={0} />
         <span
           aria-hidden="true"
           className="ml-[0.08em] inline-block h-[0.09em] w-[0.42em] bg-current motion-safe:animate-pulse motion-safe:[animation-duration:850ms] motion-safe:[animation-iteration-count:5] motion-safe:[animation-timing-function:step-end]"
