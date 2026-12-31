@@ -1,1 +1,11 @@
 @import "tailwindcss";
+
+html:has(#intro.snap-start) {
+  scroll-snap-type: y mandatory;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(#intro.snap-start) {
+    scroll-behavior: smooth;
+  }
+}
