@@ -65,31 +65,155 @@ export default function HomePage() {
             email,
           }) }}
         />
-        <h1
-          id="intro-name"
-          className="text-[min(12vw,7.5rem)] leading-[1.1] font-bold tracking-[-0.07em]"
-        >
-          <Reveal text={profile.name} delay={0} />
-          <span
-            aria-hidden="true"
-            className="ml-[0.08em] inline-block h-[0.09em] w-[0.42em] bg-current motion-safe:animate-pulse motion-safe:[animation-duration:850ms] motion-safe:[animation-iteration-count:5] motion-safe:[animation-timing-function:step-end]"
-          />
-        </h1>
-        <p className="mt-5 mb-10 text-[min(4.55vw,1.65rem)] leading-[1.55] tracking-[-0.035em]">
-          <Reveal text="I build websites and web apps." delay={290} />
-        </p>
-        <a
-          href={`mailto:${email}`}
-          className="group inline-flex min-h-11 items-center gap-[0.65em] text-[min(4vw,1.1rem)] underline underline-offset-[0.32em] hover:decoration-2 focus-visible:decoration-2"
-        >
-          <Reveal text={email} delay={740} />
-          <span
-            aria-hidden="true"
-            className="motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1 motion-safe:group-focus-visible:translate-x-1 motion-safe:group-focus-visible:-translate-y-1"
-          >
-            ↗
-          </span>
-        </a>
+        <style>{`
+          .crt {
+            width: min(100%, 86svh, 44rem);
+            align-self: center;
+            container-type: inline-size;
+          }
+          .crt-case {
+            padding: 5% 5% 0;
+            border-radius: 4% 4% 3% 3% / 5%;
+            background: linear-gradient(135deg,#eeeadd,#c8c4b7 60%,#aba79e);
+            box-shadow: inset 3px 3px 4px #fff9, inset -4px -5px 5px #514e47aa;
+          }
+          .crt-glass {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            border-radius: 6% / 8%;
+            background: #008080;
+            display: grid;
+            place-items: center;
+            color: #f3fff9;
+            text-shadow: 0 0 4px #aaffee73, 1px 0 #ff505050, -1px 0 #47afff60;
+          }
+          .crt-glass::after, .crt-glass::before, .crt-snow {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+          }
+          .crt-glass::after {
+            background: repeating-linear-gradient(#0000 0 2px,#0003 2px 3px),
+              repeating-linear-gradient(90deg,#ff000009 0 1px,#00ff0009 1px 2px,#0000ff09 2px 3px),
+              radial-gradient(ellipse at 35% 0%,#fff2,transparent 48%);
+            box-shadow: inset 0 0 4cqw #000b, inset 0 0 1cqw #000;
+          }
+          .crt-glass::before, .crt-snow { display: none }
+          .crt-window {
+            width: 88%;
+            background: #090b10;
+            border: .7cqw outset #dedede;
+            box-shadow: 1cqw 1cqw #003b3b80;
+          }
+          .crt-title {
+            background: linear-gradient(90deg,#000080,#1084d0);
+            padding: .5cqw 1cqw;
+            font: bold 2.8cqw/1.2 Arial,sans-serif;
+            display: flex;
+            align-items: center;
+            gap: .45cqw;
+          }
+          .crt-title i {
+            width: 3.4cqw;
+            background: silver;
+            border: 1px outset white;
+            text-align: center;
+            color: black;
+            font: bold 2.4cqw/1 Arial,sans-serif;
+          }
+          .crt-controls {
+            height: 10cqw;
+            display: flex;
+            align-items: center;
+            gap: 2cqw;
+            color: #46433c;
+            font: bold italic 2.6cqw Arial,sans-serif;
+            letter-spacing: -.06em;
+          }
+          .crt-controls::after {
+            content: "";
+            width: 6cqw;
+            height: 3.5cqw;
+            background: #c9c5b8;
+            border-radius: .6cqw;
+            box-shadow: inset 1px 1px white, 1px 2px 2px #554f47;
+          }
+          @media (prefers-reduced-motion: no-preference) {
+            .crt-snow {
+              display: block;
+              inset: -25%;
+              width: 150%;
+              height: 150%;
+              z-index: 2;
+              background: #777;
+              animation: crt-noise 160ms steps(2) 5, crt-boot 800ms forwards;
+            }
+            .crt-glass::before {
+              display: block;
+              background: linear-gradient(transparent 40%, #eefaff0d 50%, transparent 60%);
+              animation: crt-scan 5s linear infinite;
+            }
+          }
+          .crt-glass:focus-within .crt-snow { display: none }
+          @keyframes crt-noise {
+            0% { transform: translate(-12%,8%) }
+            33% { transform: translate(10%,-10%) }
+            66% { transform: translate(-6%,-12%) }
+            100% { transform: translate(12%,9%) }
+          }
+          @keyframes crt-boot {
+            0%,75% { opacity: 1 }
+            100% { opacity: 0; visibility: hidden }
+          }
+          @keyframes crt-scan {
+            from { transform: translateY(-65%) }
+            to { transform: translateY(65%) }
+          }
+        `}</style>
+        <div className="crt">
+          <div className="crt-case">
+            <div className="rounded-[6%] bg-linear-to-br from-[#59574f] via-[#89867c] to-[#faf7eb] p-[1.6cqw]">
+              <div className="crt-glass">
+                <div className="crt-window">
+                  <div className="crt-title" aria-hidden="true">
+                    <span className="mr-auto">C:\WINDOWS\COMMAND.COM</span>
+                    <i>_</i><i>□</i><i>×</i>
+                  </div>
+                  <div className="px-[4cqw] py-[3cqw]">
+                    <h1 id="intro-name" className="text-[8.5cqw] leading-tight font-bold tracking-[-0.065em]">
+                      <Reveal text={profile.name} delay={800} />
+                      <span aria-hidden="true" className="motion-safe:animate-pulse">_</span>
+                    </h1>
+                    <p className="mt-[2cqw] text-[3.6cqw] tracking-tight">
+                      <Reveal text="I build websites and web apps." delay={1090} />
+                    </p>
+                    <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center gap-[1cqw] text-[4cqw] underline underline-offset-4 hover:text-white">
+                      <Reveal text={email} delay={1540} />
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </div>
+                <svg aria-hidden="true" className="crt-snow" viewBox="0 0 640 480" preserveAspectRatio="none">
+                  <filter id="tv-static" colorInterpolationFilters="sRGB">
+                    <feTurbulence type="fractalNoise" baseFrequency=".48" seed="98" />
+                    <feColorMatrix values="3 0 0 0 -1  3 0 0 0 -1  3 0 0 0 -1  0 0 0 0 1" />
+                  </filter>
+                  <rect width="640" height="480" filter="url(#tv-static)" />
+                </svg>
+              </div>
+            </div>
+            <div className="crt-controls" aria-hidden="true">
+              c6m1lo <span className="mr-auto h-[2.6cqw] w-[20cqw] bg-[repeating-linear-gradient(90deg,#534f49_0_0.35cqw,transparent_0.35cqw_1cqw)]" />
+              <span className="size-[1.3cqw] rounded-full bg-lime-400 shadow-[0_0_5px_#9f0]" />
+            </div>
+          </div>
+          <div aria-hidden="true" className="mx-auto h-[4cqw] w-[48%] bg-linear-to-b from-[#555149] to-[#b1aca0]" />
+          <div aria-hidden="true" className="mx-auto h-[4cqw] w-[65%] rounded-t-[50%] bg-linear-to-b from-[#d7d3c7] to-[#88857c]" />
+        </div>
         <a href="#community" className={cue}>01 / 04 · Discord ↓</a>
       </section>
       <section id="community" className={panel} aria-labelledby="community-title">
