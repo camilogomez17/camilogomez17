@@ -66,12 +66,41 @@ export default function HomePage() {
         <a href="#community" className={cue}>01 / 04 · Discord ↓</a>
       </section>
       <section id="community" className={panel} aria-labelledby="community-title">
-        <h2 id="community-title" className={heading}>Software Engineering<br />Discord</h2>
-        <p className="mt-6 mb-9 max-w-xl text-lg leading-relaxed text-neutral-300">
-          Bring a bug, share a project, or find someone to code with. Join my community of developers learning together.
+        <svg aria-hidden="true" className="absolute size-0">
+          <defs>
+            <filter id="water" x="-15%" y="-40%" width="130%" height="180%" colorInterpolationFilters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency="0.009 0.036" numOctaves="2" seed="7" result="noise" />
+              <feOffset in="noise" result="waves">
+                <animate attributeName="dy" values="-40;40;-40" dur="7s" repeatCount="indefinite"
+                  calcMode="spline" keyTimes="0;0.5;1" keySplines=".42 0 .58 1;.42 0 .58 1" />
+              </feOffset>
+              <feDisplacementMap in="SourceGraphic" in2="waves" scale="28" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+          </defs>
+        </svg>
+        <input type="checkbox" id="still-water" className="peer sr-only motion-reduce:hidden" />
+        <label htmlFor="still-water" className="absolute right-0 top-3 z-10 flex min-h-11 cursor-pointer items-center text-xs text-neutral-400 hover:text-white peer-focus-visible:outline peer-checked:[&>span:first-child]:hidden peer-checked:[&>span:last-child]:inline motion-reduce:hidden">
+          <span>Pause waves</span><span className="hidden">Resume waves</span>
+        </label>
+        <div className="relative isolate flex w-full flex-col items-center text-center motion-safe:peer-not-checked:[filter:url(#water)]">
+          <div aria-hidden="true" className="absolute inset-0 -z-10"
+            style={{
+              background: "repeating-radial-gradient(ellipse 50% 32% at 50% 44%, transparent 0 12%, #838eff40 13%, transparent 15% 23%), radial-gradient(ellipse at 50% 44%, #5865f266, transparent 70%)",
+              maskImage: "radial-gradient(ellipse, black 20%, transparent 72%)",
+            }} />
+          {/* Discord mark from Simple Icons */}
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="w-[min(48vw,30svh,17rem)] fill-white">
+            <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
+          </svg>
+          <h2 id="community-title" className="text-[clamp(1.35rem,5vw,3.25rem)] font-bold leading-tight tracking-tight">
+            Software Engineering<br />Discord
+          </h2>
+        </div>
+        <p className="mt-5 mb-7 max-w-lg self-center text-center text-neutral-300">
+          Share a project, work through a bug, or find someone to code with.
         </p>
         <a href="https://discord.gg/tNZKV2GVR" target="_blank" rel="noopener noreferrer"
-          className="bg-white px-5 py-3 font-bold text-black hover:bg-neutral-300">
+          className="relative self-center rounded-full bg-[#5865f2] px-6 py-3 font-bold text-white hover:bg-[#4752c4]">
           Join Discord ↗
         </a>
         <a href="#websites" className={cue}>02 / 04 · Website packages ↓</a>
