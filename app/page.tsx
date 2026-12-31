@@ -16,7 +16,34 @@ const packages = [
 ];
 
 const panel = "relative flex min-h-dvh snap-start snap-always flex-col items-start justify-center pt-14 pb-24";
-const heading = "text-[clamp(1.8rem,7vw,4.5rem)] leading-[1.1] font-bold tracking-[-0.06em]";
+function Cash({ price }: { price: number }) {
+  const bills = Array.from({ length: Math.ceil(price / 100) }, (_, i) =>
+    Math.min(100, price - i * 100)
+  );
+
+  return (
+    <svg aria-hidden="true" viewBox="0 0 180 122" className="w-full drop-shadow-lg motion-safe:transition-transform group-hover:-rotate-3 group-focus-visible:-rotate-3">
+      {bills.map((value, i) => {
+        const offset = i - (bills.length - 1) / 2;
+        return (
+          <g key={i} transform={`translate(${22 + offset * 5} ${32 + offset * 12}) rotate(${offset * 5 - 4} 68 29)`}
+            fill={value === 50 ? "#733c2a" : "#194337"} fontFamily="Georgia, serif" fontWeight="bold">
+            <rect y="3" width="136" height="58" fill="#050b08" opacity=".6" />
+            <rect width="136" height="58" fill={value === 50 ? "#efcfaa" : "#cdd5b7"} stroke="#514932" />
+            <rect x="4" y="4" width="128" height="50" fill="none" stroke="currentColor" strokeWidth="2" className="text-black/50" />
+            <path d="M9 19H127 M9 39H127" stroke="#302c20" strokeDasharray="1 2" />
+            <ellipse cx="68" cy="29" rx="20" ry="23" />
+            <text x="68" y="38" textAnchor="middle" fontSize="28" fill="#fff1cb">$</text>
+            <text x="8" y="16" fontSize="12">{value}</text>
+            <text x="128" y="50" textAnchor="end" fontSize="12">{value}</text>
+            <text x="11" y="32" fontSize="8" letterSpacing="1">PROP</text>
+            <text x="96" y="32" fontSize="8" letterSpacing="1">CASH</text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
 const cue = "absolute bottom-4 flex min-h-11 items-center gap-3 text-sm text-neutral-400 hover:text-white";
 
 export default function HomePage() {
@@ -78,11 +105,7 @@ export default function HomePage() {
             </filter>
           </defs>
         </svg>
-        <input type="checkbox" id="still-water" className="peer sr-only motion-reduce:hidden" />
-        <label htmlFor="still-water" className="absolute right-0 top-3 z-10 flex min-h-11 cursor-pointer items-center text-xs text-neutral-400 hover:text-white peer-focus-visible:outline peer-checked:[&>span:first-child]:hidden peer-checked:[&>span:last-child]:inline motion-reduce:hidden">
-          <span>Pause waves</span><span className="hidden">Resume waves</span>
-        </label>
-        <div className="relative isolate flex w-full flex-col items-center text-center motion-safe:peer-not-checked:[filter:url(#water)]">
+        <div className="relative isolate flex w-full flex-col items-center text-center motion-safe:[filter:url(#water)]">
           <div aria-hidden="true" className="absolute inset-0 -z-10"
             style={{
               background: "repeating-radial-gradient(ellipse 50% 32% at 50% 44%, transparent 0 12%, #838eff40 13%, transparent 15% 23%), radial-gradient(ellipse at 50% 44%, #5865f266, transparent 70%)",
@@ -106,21 +129,38 @@ export default function HomePage() {
         <a href="#websites" className={cue}>02 / 04 · Website packages ↓</a>
       </section>
       <section id="websites" className={panel} aria-labelledby="websites-title">
-        <h2 id="websites-title" className={heading}>Need a website?</h2>
-        <p className="mt-4 mb-7 text-neutral-300">Choose a package to email me about your project.</p>
-        <div className="w-full divide-y divide-neutral-700 border-y border-neutral-700">
-          {packages.map(({ price, name, detail }) => (
-            <a key={price}
-              href={`mailto:${email}?subject=${encodeURIComponent(name + " inquiry — $" + price)}`}
-              className="grid grid-cols-[auto_1fr_auto] items-center gap-3 py-5 hover:bg-neutral-900 focus-visible:bg-neutral-900 sm:gap-8 sm:py-7">
-              <strong className="text-2xl tracking-tight sm:text-5xl">${price}</strong>
-              <span>
-                <strong className="sm:text-xl">{name}</strong>
-                <span className="mt-1 block text-sm text-neutral-400">{detail}</span>
-              </span>
-              <span aria-hidden="true" className="text-xl">↗</span>
-            </a>
-          ))}
+        <div className="w-full text-[#ffda87]">
+          <h2 id="websites-title" className="text-center font-serif text-[clamp(1.75rem,7.7vw,4.9rem)] leading-none font-black italic tracking-tighter uppercase [text-shadow:2px_3px_0_#8a2715]">
+            Need a website?
+          </h2>
+          <p className="my-5 text-center text-sm text-[#ecdcc2]">Pick a deal to email me about your site.</p>
+          <div className="rounded-[2rem] border border-[#865033] p-2 sm:p-4"
+            style={{ background: "repeating-linear-gradient(5deg, #ffffff08 0 1px, transparent 2px 6px), linear-gradient(115deg,#32180f,#774026 34%,#31170e 72%,#58301b)" }}>
+            <table aria-labelledby="websites-title" className="w-full table-fixed border-separate border-spacing-0 overflow-hidden rounded-3xl border-2 border-[#b38448] text-left"
+              style={{ background: "radial-gradient(ellipse at center, #214337, #091a15 90%)" }}>
+              <tbody>
+                {packages.map(({ price, name, detail }) => (
+                  <tr key={price} className="[&:not(:last-child)_td]:border-b [&_td]:border-[#d9b77155]">
+                    <td className="p-0">
+                      <a href={`mailto:${email}?subject=${encodeURIComponent(name + " inquiry — $" + price)}`}
+                        className="group relative isolate grid grid-cols-[28%_1fr] items-center gap-x-3 px-3 py-4 focus-visible:outline-2 focus-visible:-outline-offset-4 sm:grid-cols-[21%_1fr_auto] sm:gap-x-6 sm:px-7">
+                        <span aria-hidden="true" className="absolute inset-0 -z-10 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100 motion-safe:transition-opacity motion-safe:duration-300"
+                          style={{ background: "radial-gradient(ellipse 65% 115% at 38% 35%, #ffcf664f, #ffbf3920 55%, #0007)" }} />
+                        <span className="row-span-2 sm:row-span-1"><Cash price={price} /></span>
+                        <strong className="font-serif text-2xl font-black italic tracking-tight text-[#ffcb4a] sm:col-start-3 sm:row-start-1 sm:text-5xl">
+                          ${price} <span aria-hidden="true" className="text-base">↗</span>
+                        </strong>
+                        <span className="sm:col-start-2 sm:row-start-1">
+                          <strong className="text-sm font-bold uppercase sm:text-lg">{name}</strong>
+                          <span className="mt-1 block text-xs leading-relaxed text-[#ede7d4] sm:text-sm">{detail}</span>
+                        </span>
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
         <a href="#guidebook" className={cue}>03 / 04 · Guidebook ↓</a>
       </section>
