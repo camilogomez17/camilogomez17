@@ -41,21 +41,84 @@ function decide(s:Realm,d:number){
  return {...s,turn:s.turn+1,stock:stock.map(v=>Math.max(0,v)),xp,log};
 }
 
-function Valley({land,turn}:{land:number,turn:number}){
- return <svg viewBox="0 0 400 192" width="100%" aria-hidden="true">
- <rect width="400" height="192" fill={turn%2?"#d48665":"#e2ae72"}/>
- <circle cx={turn%2?98:289} cy="62" r="39" fill="#ffdf98"/>
- <path fill="#8d6860" d="M0 92L75 26 138 92 207 51 280 105 370 29 400 66V192H0"/>
- <path fill="#455e56" d="M0 57Q120 154 242 102T400 80V192H0"/>
- <path fill="#233f3d" d="M0 105Q130 67 255 139T400 89V192H0"/>
- <path fill="#81a89b" d="M265 123Q130 146 261 157L326 192H118Q60 158 211 146L178 139Z"/>
- {Array.from({length:Math.min(10,Math.ceil(land/3))},(_,i)=><g key={i} transform={`translate(${[190,135,245,86,299,160,222,112,270,56][i]} ${i%2?130:117})`}>
- <path d="M-14 0V-30H14V0" fill="#ebcb94"/><path d="M-19 -30L0 -58 19 -30" fill="#963e31"/>
- <path d="M-4 0V-16H4V0M-2 -58V-79L18 -72 -2 -67" fill="#341f27"/></g>)}
- {[10,38,63,342,371,395].map((x,i)=><path key={x} transform={`translate(${x} 192) scale(1 ${i%2?1:.75})`} d="M-36 0L-13 -46H-28L-9 -82H-18L0 -135 18 -82H9L28 -46H13L36 0" fill="#102727"/>)}
- </svg>
+const range=(n:number)=>Array.from({length:n},(_,i)=>i);
+function terrain(){
+ let seed=771;
+ const random=()=>((seed=seed*16807%2147483647)/2147483647);
+ const groves=[[178,222],[344,118],[213,620],[880,650],[1010,188],[87,409],[566,758]];
+ return <>
+ <rect width="1200" height="840" fill="url(#grass)"/>
+ {range(500).map(i=><ellipse key={i} cx={random()*1200} cy={random()*840} rx={10+random()*70} ry={random()*32} fill={i%2?"#696f34":"#ffdf87"} opacity=".095"/>)}
+ {range(1600).map(i=><path key={i} d={`M${random()*1200} ${random()*840}l-2 -5 4 4 3 -6`} fill={i%3?"#697934":"#fff6b1"} opacity=".55"/>)}
+ {[[398,202],[318,500],[836,540]].map(([x,y])=><g key={x} transform={`translate(${x} ${y})`}>
+ {range(12).map(i=><use key={i} href="#rock" x={random()*100-50} y={random()*40-20}/>)}</g>)}
+ {["#7b884b","#d7bd7a","#6bc0bc","#367f90"].map((color,i)=><path key={i} d="M990 -60C1040 150 734 170 833 325S1070 385 1000 526 724 657 790 906" fill="none" stroke={color} strokeWidth={[106,98,78,63][i]}/>)}
+ {range(30).map(i=><path key={i} d="M990 -60C1040 150 734 170 833 325S1070 385 1000 526 724 657 790 906" fill="none" transform={`translate(${random()*60-30} ${random()*40-20})`} stroke="#b2eee2" opacity=".45" strokeDasharray={`8 ${90+random()*270}`}/>)}
+ <path d="M-30 570Q260 565 492 438T872 363L1240 242M485 442Q600 525 677 850M486 437Q540 248 340 -10" stroke="#d7b579" strokeWidth="14" fill="none"/>
+ <g transform="translate(860 364) rotate(-13)">
+ {range(15).map(i=><rect key={i} x={i*8-60} y="-21" width="8" height="42" stroke="#603d26" fill="#bb8050"/>)}
+ <path d="M-62 -22H62M-62 18H62" stroke="#603d26" strokeWidth="5"/></g>
+ {groves.flatMap(([x,y])=>range(76).map(()=>({x:x+(random()+random()-1)*184,y:y+(random()+random()-1)*110,k:.6+random()*.75}))).sort((a,b)=>a.y-b.y).map(({x,y,k},i)=><use key={i} href="#pine" transform={`translate(${x} ${y}) scale(${k})`}/>)}
+ {range(15).map(i=><g key={i} transform={`translate(${284+random()*84} ${302+random()*50})`}><circle r="10" fill="#466129"/><path d="M-5 0h3m3 -6h4m-2 8h4" stroke="#ec5450" strokeWidth="4"/></g>)}
+ {range(8).map(i=><g key={i} transform={`translate(${630+random()*100} ${515+random()*70})`}><ellipse cy="5" rx="11" ry="5" opacity=".24"/><ellipse rx="9" ry="6" fill="#fff3cb"/><circle cx="8" r="4" fill="#483021"/></g>)}
+ </>;
 }
-
+const ground=terrain();
+function Atlas({s}:{s:Realm}){
+ const [camera,pan]=useState([550,420,1]);
+ const drag=useRef<number[]|null>(null);
+ const field=useRef<SVGSVGElement>(null);
+ const [ratio,resize]=useState(4/3);
+ useEffect(()=>{
+ const el=field.current;
+ if(!el)return;
+ const observer=new ResizeObserver(([entry])=>{
+ const {width,height}=entry.contentRect;
+ if(width&&height)resize(width/height);
+ });
+ observer.observe(el);
+ return ()=>observer.disconnect();
+ },[]);
+ const [cx,cy,z]=camera,w=Math.min(960,720*ratio)/z,h=w/ratio;
+ const x=Math.max(w/2,Math.min(1200-w/2,cx)),y=Math.max(h/2,Math.min(840-h/2,cy));
+ const land=s.stock[4], radius=42+Math.sqrt(land)*19;
+ const history=s.log.slice(0,s.turn).join("|");
+ const buildings:[string,string,number,number][]=[
+ ["Open a market","Market",604,401],["Build a watchtower","Watchtower",482,290],["Dig a shaft","Mine",374,237],["Fortify the pass","Keep",384,436],["Fill the granary","Granary",558,530],["Stonework","Workshop",632,320]];
+ function focus(a:number,b:number,k=z){
+ const u=w*z/(2*k),v=h*z/(2*k);
+ pan([Math.max(u,Math.min(1200-u,a)),Math.max(v,Math.min(840-v,b)),k]);
+ }
+ return <div className="atlas">
+ <svg ref={field} className="field" viewBox={[x-w/2,y-h/2,w,h].join(" ")} preserveAspectRatio="xMidYMid slice" aria-label="Kingdom map. Drag to explore." role="img"
+ onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);drag.current=[e.clientX,e.clientY,x,y]}}
+ onPointerMove={e=>{if(!drag.current)return;const [a,b,c,d]=drag.current,el=e.currentTarget;
+ const units=Math.min(w/el.clientWidth,h/el.clientHeight);
+ focus(c+(a-e.clientX)*units,d+(b-e.clientY)*units)}}
+ onPointerUp={()=>drag.current=null} onPointerCancel={()=>drag.current=null}>
+ <defs>
+ <radialGradient id="grass"><stop stopColor="#d3cc7b"/><stop offset="1" stopColor="#869c53"/></radialGradient>
+ <g id="pine"><ellipse rx="19" ry="7" cx="6" opacity=".23"/><path d="M0 0v-20" stroke="#604529" strokeWidth="5"/><path d="M0 -56L-12 -31H-7L-18 -10 0 -5 18 -10 7 -31H12Z" fill="#255440"/><path d="M0 -56L-12 -31H-7L-18 -10 0 -15Z" fill="#508044"/><path d="M0 -56L-10 -34 0 -38Z" fill="#8ba84b"/></g>
+ <g id="rock"><path d="M-17 4L-12 -9 3 -18 16 -5 17 6 0 11Z" fill="#615444"/><path d="M-17 4L-12 -9 3 -18 9 -11 -4 3Z" fill="#a89168"/><path d="M-7 -6L2 -13 7 -9 0 -3ZM5 3L11 -4 14 1Z" fill="#ffce3b"/></g>
+ <g id="house"><ellipse rx="35" ry="13" cx="6" opacity=".22"/><path d="M-24 -26V-5L0 6 24 -6V-26Z" fill="#945838"/><path d="M-24 -26V-5L0 6V-23Z" fill="#ffe0a3"/><path d="M-30 -24L-5 -50 28 -34 0 -12Z" fill="#c15732"/><path d="M0 -12L16 -39 31 -26Z" fill="#79372a"/><path d="M-16 -1V-16L-8 -12V2M8 -10v-6l8 -4v6" fill="#49342c"/><path d="M-30 -24L-5 -50 16 -39" fill="none" stroke="#ffad61" strokeWidth="3"/></g>
+ </defs>
+ {ground}
+ {land>0&&<ellipse cx="510" cy="420" rx={radius} ry={radius*.76} stroke="#fff0ae" strokeDasharray="10 5" strokeWidth="3" fill="#ffcf43" fillOpacity=".13"/>}
+ {history.includes("Irrigation")||history.includes("Protect the fields")?<g transform="translate(340 365) rotate(27) skewX(-24)">{range(10).map(i=><rect key={i} x={i*8} width="7" height="58" fill="#edae37" stroke="#aa7530"/>)}</g>:null}
+ {range(Math.min(28,Math.ceil(s.stock[3]/3))).map(i=>{
+ const a=i*2.4,r=72+4*i;
+ return <use key={i} href="#house" transform={`translate(${510+Math.cos(a)*r} ${420+Math.sin(a)*r*.78}) scale(.66)`}/>})}
+ {land?<g transform="translate(510 420)"><use href="#house" x="-23"/><use href="#house" x="23"/><use href="#house" transform="translate(0 -8) scale(1.45)"/><path d="M-7 -80V-116" stroke="#463021" strokeWidth="3"/><path d="M-7 -116L25 -109 -7 -98" fill="#a02e26"/></g>:<path d="M485 434L510 390 535 434Z" fill="#fff1cb" stroke="#784831" strokeWidth="3"/>}
+ {buildings.filter(([action])=>history.includes(action)).map(([,title,a,b])=><g key={title} transform={`translate(${a} ${b})`}><use href="#house"/><text y="19">{title}</text></g>)}
+ <text x="510" y="453">{land?"Town center":"Founders’ camp"}</text>
+ <text x="397" y="169">Gold</text><text x="195" y="242">Pinewood</text><text x="320" y="290">Berries</text><text x="680" y="602">Pasture</text>
+ </svg>
+ <div className="tools"><button aria-label="Zoom in" onClick={()=>focus(x,y,Math.min(3,z+.5))}>+</button><button aria-label="Zoom out" onClick={()=>focus(x,y,Math.max(1,z-.5))}>−</button><button onClick={()=>focus(550,420,1)}>Center</button></div>
+ <svg className="mini" viewBox="0 0 1200 840" aria-label="Overview" onClick={e=>{const r=e.currentTarget.getBoundingClientRect();focus((e.clientX-r.left)*1200/r.width,(e.clientY-r.top)*840/r.height)}}>
+ <rect width="1200" height="840" fill="#82934b"/><path d="M990 -60C1040 150 734 170 833 325S1070 385 1000 526 724 657 790 906" stroke="#346e83" strokeWidth="90" fill="none"/>
+ <circle cx="510" cy="420" r={land?radius:25} fill="#edb452"/><rect x={x-w/2} y={y-h/2} width={w} height={h} stroke="white" strokeWidth="15" fill="none"/></svg>
+ </div>
+}
 export default function Home(){
  const [s,set]=useState(fresh),[ready,start]=useState(false),[dx,move]=useState(0),[saved,save]=useState(true);
  const origin=useRef<number|null>(null);
@@ -83,7 +146,7 @@ export default function Home(){
  #crown .line{display:flex;gap:8px;justify-content:space-between;margin:14px 0}
  #crown .line>div{flex:1;font-size:23px}
  #crown article{border-radius:20px;background:#f3e4c4;color:#28251d;box-shadow:0 7px #ad8150,0 11px #48382c,0 20px 45px #0006;overflow:hidden;touch-action:pan-y;user-select:none;cursor:grab;margin:18px auto 25px;max-width:390px}
- #crown article small{color:#874527;margin-top:19px}
+ #crown article small{padding-top:19px;color:#874527;margin-top:0}
  #crown article div{font:22px/1.25 Georgia;padding:10px 22px 22px;min-height:115px}
  #crown button{flex:1;cursor:pointer;color:#ffe6b4;border:1px solid #a08154;border-radius:12px;background:#193331;padding:14px 4px;font:17px Georgia}
  #crown button:is(:hover,:focus-visible,.chosen){background:#e5bc80;color:#102727}
@@ -91,8 +154,29 @@ export default function Home(){
  #crown details{margin:16px 0;font:14px/1.8 system-ui}
  #crown summary{cursor:pointer}
  @media(max-width:480px){#crown small{letter-spacing:1px;font-size:10px}#crown{padding-top:12px}#crown button{font-size:15px}}
+ #crown{padding:0;display:grid;grid-template-columns:minmax(0,1fr) min(42vw,480px);align-items:start}
+ #crown section{padding:24px 16px}
+ #crown .atlas{position:sticky;top:0;height:100svh;overflow:hidden;border-right:3px solid #b89b65;background:#82934b}
+ .atlas .field{width:100%;height:100%;touch-action:none;cursor:grab;user-select:none}
+ .atlas .field:active{cursor:grabbing}
+ .atlas text{font:bold 16px Georgia;paint-order:stroke;stroke:#283226;stroke-width:4px;stroke-linejoin:round;text-anchor:middle;fill:#fff4ce}
+ .atlas .tools{position:absolute;bottom:14px;left:12px;display:flex;gap:5px}
+ #crown .tools button{padding:8px 12px;min-width:40px;flex:auto;border-radius:6px}
+ .atlas .mini{position:absolute;right:12px;bottom:14px;width:min(25%,145px);border:2px solid #f5dca3;cursor:crosshair}
+ @media(max-width:850px){
+ #crown{display:block}
+ #crown .atlas{position:relative;height:clamp(235px,39svh,480px);border:0;border-bottom:3px solid #b89b65}
+ #crown section{padding:10px 12px}
+ #crown h1{font-size:26px;margin:2px}
+ #crown .line{margin:7px 0}
+ #crown article{margin:8px auto 17px}
+ #crown article small{padding-top:10px}
+ #crown article div{font-size:19px;min-height:0;padding:6px 12px 12px}
+ #crown button{padding:8px 3px}
+ .atlas text{font-size:22px}
+ }
  `}</style>
- <section>
+ <Atlas s={s}/><section>
  <small>♛　 Reign {s.life}　 /　 Decision {s.turn+1}</small>
  <h1>River Crown</h1>
  <small>{best?schools.filter((_,i)=>s.xp[i]===best).join(" · "):"An unclaimed valley"}</small>
@@ -102,7 +186,7 @@ export default function Home(){
  onPointerMove={e=>{if(origin.current!==null)move(e.clientX-origin.current)}}
  onPointerCancel={()=>{origin.current=null;move(0)}}
  onPointerUp={e=>{const delta=e.clientX-(origin.current??e.clientX);if(Math.abs(delta)>55)set(v=>decide(v,Number(delta>0)));origin.current=null;move(0)}}>
- <Valley land={s.stock[4]} turn={s.turn}/>
+ 
  <small>◆　{name}　◆</small><div aria-live="polite">{question}</div>
  </article>
  <small>Swipe the card or choose below</small>
