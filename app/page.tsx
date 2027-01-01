@@ -1,11 +1,6 @@
-import Prompt from "./Prompt";
+"use client";
+import {useState} from "react";
 import Link from "next/link";
-
-export const metadata = {
-  title: { absolute: "Camilo Gomez" },
-  description: "Camilo Gomez’s programming portfolio, technology roadmap and selected projects.",
-  alternates: {canonical: "/"}
-};
 
 const stops = [
   ["Terminal", "Bash", "Git"],
@@ -20,9 +15,6 @@ const work = [
 export default function Portfolio(){
  return <div id="terminal">
  <style>{`
- body:has(#terminal) :is(.site-header,#footer){display:none}
- body:has(#terminal){background:#090b0b}
- #content:has(#terminal){width:min(90%,780px);max-width:none;padding:0}
  #terminal{color:#e3e8e7;font:14px/1.7 ui-monospace,Menlo,Consolas,monospace;padding:clamp(32px,7vh,88px) 0}
  #terminal h1{font-family:inherit;font-size:clamp(32px,6vw,56px);font-weight:700;letter-spacing:-.065em;line-height:1.2;margin:0 0 32px}
  #terminal h2,#terminal form{font:inherit;color:#88e8b1;margin:28px 0 12px}
@@ -54,6 +46,36 @@ export default function Portfolio(){
  <details><summary>{name}<small>{tech}</small></summary>
  <p>{desc} <Link href={url}>{label} ↗</Link></p></details></article>)}
  <Prompt/>
- <div className="links"><a href="https://github.com/camilogomez17">GitHub</a><a href="mailto:jgomezval@icloud.com">Email</a><Link href="/projects">All projects</Link></div>
+ <div className="links"><a href="https://github.com/camilogomez17">GitHub</a><a href="mailto:jgomezval@icloud.com">Email</a></div>
  </div>
+}
+
+function Prompt(){
+ const [reply,setReply]=useState("");
+ return <>
+ <form onSubmit={event=>{
+  event.preventDefault();
+  const form=event.currentTarget;
+  const cmd=String(new FormData(form).get("command")).trim().toLowerCase();
+  form.reset();
+  switch(cmd){
+   case "help": setReply("whoami · skills · projects · contact · clear");break;
+   case "whoami": setReply("Camilo Gomez · New York, NY");break;
+   case "contact": setReply("jgomezval@icloud.com");break;
+   case "skills":case "cat roadmap.txt":
+    document.getElementById("skills")?.scrollIntoView();setReply("");break;
+   case "projects":case "ls":case "ls projects/":
+    document.querySelectorAll<HTMLDetailsElement>("#terminal details").forEach(item=>item.open=true);
+    document.getElementById("projects")?.scrollIntoView();setReply("");break;
+   case "clear":
+    document.querySelectorAll<HTMLDetailsElement>("#terminal details").forEach(item=>item.open=false);
+    setReply("");break;
+   default:setReply("Unknown command. Type help for commands.");
+  }
+ }}>
+ <label htmlFor="command">~ $</label>
+ <input id="command" name="command" aria-label="Portfolio command" autoComplete="off" autoCapitalize="none" spellCheck={false} placeholder="Type help and press Enter"/>
+ </form>
+ <output aria-live="polite">{reply}</output>
+ </>
 }
