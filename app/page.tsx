@@ -1,81 +1,62 @@
-"use client";
-import {useState} from "react";
-import Link from "next/link";
+export const metadata = {
+  description: "Camilo Gomez’s programming roadmap and contact links.",
+};
 
-const stops = [
-  ["Terminal", "Bash", "Git"],
-  ["Web basics", "HTML", "CSS", "JavaScript"],
-  ["Interfaces", "React", "Next.js", "Tailwind CSS"],
-  ["Server & tools", "Node.js", "Express", "Python", "TypeScript"],
-];
-const work = [
-  ["Hotel BlueThree", "Next.js · Client work", "Compare rooms in English or Spanish, then send dates and guest counts to the hotel through WhatsApp.", "https://hotelbluethree.vercel.app", "Visit"],
-  ["Rock Paper Scissors", "Python · pytest", "A command-line game that uses modular arithmetic to decide the winner and tracks results across rounds.", "https://github.com/camilogomez17/rock_paper_scissors", "Source"]
-];
-export default function Portfolio(){
- return <div id="terminal">
- <style>{`
- #terminal{color:#e3e8e7;font:14px/1.7 ui-monospace,Menlo,Consolas,monospace;padding:clamp(32px,7vh,88px) 0}
- #terminal h1{font-family:inherit;font-size:clamp(32px,6vw,56px);font-weight:700;letter-spacing:-.065em;line-height:1.2;margin:0 0 32px}
- #terminal h2,#terminal form{font:inherit;color:#88e8b1;margin:28px 0 12px}
- #terminal h2:before{content:"~ $ ";color:#81948a}
- #terminal ol{padding:0;list-style:none}
- #terminal li{display:grid;grid-template-columns:34px 160px 1fr;margin:5px 0}
- #terminal li span,#terminal p,#terminal small{color:#a3afac;font-size:13px}
- #terminal article{border-top:1px solid #26302d;padding:12px 0}
- #terminal summary{cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
- #terminal summary::-webkit-details-marker{display:none}
- #terminal summary:before{content:"+";color:#88e8b1}
- #terminal details[open] summary:before{content:"−"}
- #terminal small{margin-left:auto;text-align:right}
- #terminal p{margin:8px 0 0 21px;max-width:62ch}
- #terminal a{color:#88e8b1;text-decoration:underline;text-underline-offset:4px}
- #terminal a:hover,#terminal summary:hover{color:white}
- #terminal form{display:flex;gap:10px;border-top:1px solid #26302d;padding-top:18px;margin-top:0}
- #terminal input{flex:1;min-width:0;background:transparent;color:white;caret-color:#88e8b1;font:inherit}
- #terminal input::placeholder{color:#929d99}
- #terminal output{display:block;white-space:pre-line}
- #terminal .links{display:flex;gap:24px;margin-top:26px}
- @media(max-width:570px){#terminal li{grid-template-columns:30px 1fr;margin:12px 0}#terminal li span:last-child{grid-column:2}#terminal small{font-size:11px}#terminal summary{gap:8px}}
- `}</style>
- <h1>Camilo Gomez</h1>
- <h2 id="skills">cat roadmap.txt</h2>
- <ol>{stops.map(([title,...items],i)=><li key={title}><span>0{i+1}</span>{title}<span>{items.join(" · ")}</span></li>)}</ol>
- <h2 id="projects">ls projects/</h2>
- {work.map(([name,tech,desc,url,label])=><article key={name}>
- <details><summary>{name}<small>{tech}</small></summary>
- <p>{desc} <Link href={url}>{label} ↗</Link></p></details></article>)}
- <Prompt/>
- <div className="links"><a href="https://github.com/camilogomez17">GitHub</a><a href="mailto:jgomezval@icloud.com">Email</a></div>
- </div>
-}
+const roadmap = [
+  ["foundations", ["Bash", "Git"], "#83d9ff"],
+  ["web", ["HTML", "CSS", "JavaScript"], "#ffab87"],
+  ["interfaces", ["React", "Next.js", "Tailwind CSS"], "#c3a3ff"],
+  ["server", ["Node.js", "Express"], "#71dfc3"],
+  ["languages", ["Python", "TypeScript"], "#ff9dbd"],
+] as const;
 
-function Prompt(){
- const [reply,setReply]=useState("");
- return <>
- <form onSubmit={event=>{
-  event.preventDefault();
-  const form=event.currentTarget;
-  const cmd=String(new FormData(form).get("command")).trim().toLowerCase();
-  form.reset();
-  switch(cmd){
-   case "help": setReply("whoami · skills · projects · contact · clear");break;
-   case "whoami": setReply("Camilo Gomez · New York, NY");break;
-   case "contact": setReply("jgomezval@icloud.com");break;
-   case "skills":case "cat roadmap.txt":
-    document.getElementById("skills")?.scrollIntoView();setReply("");break;
-   case "projects":case "ls":case "ls projects/":
-    document.querySelectorAll<HTMLDetailsElement>("#terminal details").forEach(item=>item.open=true);
-    document.getElementById("projects")?.scrollIntoView();setReply("");break;
-   case "clear":
-    document.querySelectorAll<HTMLDetailsElement>("#terminal details").forEach(item=>item.open=false);
-    setReply("");break;
-   default:setReply("Unknown command. Type help for commands.");
-  }
- }}>
- <label htmlFor="command">~ $</label>
- <input id="command" name="command" aria-label="Portfolio command" autoComplete="off" autoCapitalize="none" spellCheck={false} placeholder="Type help and press Enter"/>
- </form>
- <output aria-live="polite">{reply}</output>
- </>
+export default function Home() {
+  return (
+    <div className="mx-auto flex min-h-svh max-w-[660px] flex-col justify-center py-12 text-[#eef1f6]">
+      <h1 className="font-sans text-[clamp(2.5rem,8vw,5rem)] leading-tight font-semibold tracking-[-.065em]">
+        Camilo Gomez
+      </h1>
+      <section aria-label="Technology roadmap" className="my-10 font-mono text-[clamp(.875rem,2.3vw,1.125rem)] leading-relaxed text-[#a1a9bc]">
+        <h2>
+          <span className="text-[#cb9bff]">const</span>{" "}
+          <span className="text-[#f1f4fa]">roadmap</span>{" "}
+          <span className="text-[#ff91ac]">=</span>{" "}
+          <span className="text-[#ffd580]">{"{"}</span>
+        </h2>
+        <ol className="my-3 space-y-3 border-l border-[#303439] pl-4 sm:pl-7">
+          {roadmap.map(([key, values, color]) => (
+            <li key={key} className="flex flex-wrap gap-x-3">
+              <span className="sm:w-[13ch]"><span style={{color}}>{key}</span>:</span>
+              <span>
+                <span className="text-[#ffd580]">[</span>
+                {values.map((value, i) => (
+                  <span key={value} className="inline-block">
+                    <span className="whitespace-nowrap text-[#cef1be]">&quot;{value}&quot;</span>
+                    {i < values.length - 1 && <span className="mr-[1ch]">,</span>}
+                  </span>
+                ))}
+                <span className="text-[#ffd580]">]</span>,
+              </span>
+            </li>
+          ))}
+        </ol>
+        <span className="text-[#ffd580]">{"}"}</span>;
+      </section>
+      <nav aria-label="Contact" className="-ml-2 flex gap-3 text-[#d1d6df]">
+        <a href="https://github.com/camilogomez17" aria-label="Camilo Gomez on GitHub" title="GitHub"
+          className="grid size-11 place-items-center rounded-lg hover:text-[#c3a3ff]">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 018 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8Z"/>
+          </svg>
+        </a>
+        <a href="mailto:jgomezval@icloud.com" aria-label="Email Camilo Gomez" title="Email"
+          className="grid size-11 place-items-center rounded-lg hover:text-[#83d9ff]">
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
+            <rect x="2" y="4.5" width="20" height="15" rx="2.5"/>
+            <path d="m3 6 9 7 9-7"/>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  );
 }
