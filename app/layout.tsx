@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { profile } from "./profile";
 import "./globals.css";
 import { JetBrains_Mono } from "next/font/google";
@@ -66,8 +67,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#content">Skip to content</a>
         <header className="site-header">
           <nav aria-label="Main">
-            <a className="brand" href="/#intro">c6m1lo<span aria-hidden="true">_</span></a>
-            <a href="/#community">Discord</a>
+            <Link className="brand" href="/#intro">c6m1lo<span aria-hidden="true">_</span></Link>
+            <Link href="/#community">Discord</Link>
             <a href="#footer">Links</a>
             <a href={`mailto:${profile.email}`}>Contact</a>
           </nav>
@@ -81,8 +82,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
             <nav aria-label="Explore">
               <h2>Explore</h2>
-              <a href="/#intro">Home ↑</a>
-              <a href="/#community">Discord</a>
+              <Link href="/#intro">Home ↑</Link>
+              <Link href="/#community">Discord</Link>
               <a href="/sitemap.xml">Sitemap</a>
             </nav>
             <nav aria-label="Connect">
