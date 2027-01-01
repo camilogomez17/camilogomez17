@@ -57,3 +57,23 @@ main:has(#intro) { padding-top: 0; }
 @media (max-width: 19rem) {
   .site-header nav { gap: .45rem; font-size: .68rem; width: 96%; }
 }
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 769px) and (pointer: fine) {
+  .discord-art { filter: url(#water); }
+}
+
+/* Keep snap positions stable while mobile browser controls collapse. */
+@media (max-width: 768px), (pointer: coarse) {
+  #intro, #community { min-height: 100svh; scroll-snap-stop: normal; }
+  #community { overflow-x: clip; }
+  #intro .crt-glass::before { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .discord-rings { animation: discord-ripple 4s ease-in-out infinite alternate; }
+  }
+}
+
+@keyframes discord-ripple {
+  from { transform: scale(.96); opacity: .72; }
+  to { transform: scale(1.04); opacity: 1; }
+}

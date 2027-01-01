@@ -195,8 +195,8 @@ export default function HomePage() {
             </filter>
           </defs>
         </svg>
-        <div className="relative isolate flex w-full flex-col items-center text-center motion-safe:[filter:url(#water)]">
-          <div aria-hidden="true" className="absolute inset-0 -z-10"
+        <div className="relative isolate flex w-full flex-col items-center text-center discord-art">
+          <div aria-hidden="true" className="discord-rings absolute inset-0 -z-10"
             style={{
               background: "repeating-radial-gradient(ellipse 50% 32% at 50% 44%, transparent 0 12%, #838eff40 13%, transparent 15% 23%), radial-gradient(ellipse at 50% 44%, #5865f266, transparent 70%)",
               maskImage: "radial-gradient(ellipse, black 20%, transparent 72%)",
