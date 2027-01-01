@@ -1,7 +1,4 @@
-import type { MetadataRoute } from "next";
-
-const SITE_URL = "https://c6m1lo.com";
-
-export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: SITE_URL, changeFrequency: "weekly", priority: 1 }];
+import {origin} from "./profile";
+export default function sitemap(){
+ return ["","about","resume","projects","services","library","arcade","contact"].map(path=>({url:origin+"/"+path}));
 }

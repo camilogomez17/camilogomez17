@@ -71,7 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/">Home</Link>
             <Link href="/about">About</Link>
             <Link href="/projects">Projects</Link>
-            <a href={`mailto:${profile.email}`}>Contact</a>
+            <Link href="/contact">Contact</Link>
           </nav>
         </header>
         <main id="content" tabIndex={-1} className="mx-auto w-[88%] max-w-[860px]">{children}</main>
@@ -79,16 +79,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="footer-inner">
             <div>
               <strong>{profile.name}</strong>
-              <p>Web developer · New York, NY</p>
+              <p>Web developer · New York, NY</p><p>© {new Date().getFullYear()} {profile.name}</p>
             </div>
             <nav aria-label="Explore">
               <h2>Explore</h2>
               <Link href="/#intro">Home ↑</Link>
               <Link href="/#community">Discord</Link>
-              <a href="/sitemap.xml">Sitemap</a>
+              <Link href="/library">Library</Link>
+              <Link href="/arcade">Arcade</Link>
+              <Link href="/resume">Résumé</Link>
             </nav>
             <nav aria-label="Connect">
               <h2>Connect</h2>
+              <Link href="/services">Services</Link>
+              <Link href="/contact">Contact</Link>
               <a href="https://github.com/camilogomez17">GitHub ↗</a>
               <a href={`mailto:${profile.email}`}>Email ↗</a>
             </nav>

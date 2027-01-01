@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { profile } from "./profile";
 import Reveal from "./Reveal";
 
@@ -33,7 +34,7 @@ export default function HomePage() {
         />
         <style>{`
           .crt {
-            width: min(100%, 86svh, 44rem);
+            width: min(100%, 72svh, 44rem);
             align-self: center;
             container-type: inline-size;
           }
@@ -180,6 +181,10 @@ export default function HomePage() {
           <div aria-hidden="true" className="mx-auto h-[4cqw] w-[48%] bg-linear-to-b from-[#555149] to-[#b1aca0]" />
           <div aria-hidden="true" className="mx-auto h-[4cqw] w-[65%] rounded-t-[50%] bg-linear-to-b from-[#d7d3c7] to-[#88857c]" />
         </div>
+        <nav className="launcher" aria-label="Shortcuts">
+          <Link href="/projects">Projects</Link><Link href="/library">Library</Link>
+          <Link href="/arcade">Arcade</Link><Link href="/services">Services</Link>
+        </nav>
         <a href="#community" className={cue}>01 / 02 · Discord ↓</a>
       </section>
       <section id="community" className={panel} aria-labelledby="community-title">

@@ -82,3 +82,24 @@ main:has(#intro) { padding-top: 0; }
   .site-header .brand { display: none; }
   .site-header nav { justify-content: space-between; }
 }
+
+.launcher { display:flex; flex-wrap:wrap; justify-content:center; align-self:center; gap:.25rem 1.25rem; margin-top:1.25rem; font-size:clamp(.72rem,2vw,.9rem) }
+.launcher a { padding:.8rem 0 }
+.launcher a:before { content:"/"; color:#9f0 }
+.launcher a:hover { color:#9f0 }
+.sheet { padding:clamp(3rem,8vw,6rem) 0; min-height:75svh; overflow-wrap:anywhere }
+.sheet small { color:#9f0; letter-spacing:.12em; text-transform:uppercase }
+.sheet h1 { font-size:clamp(2rem,7vw,4.75rem); line-height:1.1; font-weight:700; letter-spacing:-.065em; margin:1rem 0 2rem }
+.sheet h2,.sheet summary { font-size:clamp(1.15rem,3vw,1.65rem); font-weight:bold; letter-spacing:-.04em; margin:1rem 0 }
+.sheet p { color:#ccc; max-width:65ch; line-height:1.75; margin:1rem 0 }
+.sheet article,.sheet details { border-top:1px solid #383838; padding:1rem 0; margin-top:1.75rem }
+.sheet summary { cursor:pointer }
+.sheet a,.sheet button { display:inline-block; color:#b6ff54; margin:.4rem 1rem .4rem 0; padding:.65rem 0; cursor:pointer; text-decoration:underline; text-underline-offset:.3em }
+.sheet button,.sheet .action { background:#adff30; color:black; padding:.85rem 1rem; text-decoration:none; font-weight:bold; border-radius:4px }
+.sheet :is(a,button,summary):hover { filter:brightness(.8) }
+.sheet :is(select,textarea,input,pre) { display:block; width:100%; padding:1rem; background:#111; border:1px solid #444; margin:.6rem 0 1.5rem; border-radius:5px; overflow:auto }
+.sheet pre { color:#adff30 }
+.sheet .screen { background:repeating-linear-gradient(#ffffff06 0 1px, transparent 1px 4px),#081610; border:1px solid #365239; padding:clamp(1rem,4vw,3rem); text-align:center; border-radius:1rem }
+.screen p { margin:1rem auto }
+.sheet .screen button { margin:.3rem }
+@media print { .site-header,#footer,.skip,.sheet .action {display:none} body,.sheet :is(p,a,small){background:white;color:black} main,.sheet {padding:0} .sheet article {break-inside:avoid} }
