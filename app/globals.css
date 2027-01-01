@@ -1,15 +1,5 @@
 @import "tailwindcss";
 
-html:has(#intro.snap-start) {
-  scroll-snap-type: y mandatory;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html:has(#intro.snap-start) {
-    scroll-behavior: smooth;
-  }
-}
-
 .site-header, .skip {
   position: fixed;
   inset: 0 0 auto;
@@ -20,7 +10,7 @@ html:has(#intro.snap-start) {
 .skip { z-index: 11; padding: 1rem; transform: translateY(-110%); }
 .skip:focus { transform: none; }
 .site-header nav, .footer-inner {
-  width: min(88%, 860px);
+  width: min(88%, 1060px);
   margin-inline: auto;
   display: flex;
   align-items: center;
@@ -35,12 +25,10 @@ html:has(#intro.snap-start) {
   min-height: 44px;
 }
 .site-header .brand { color: white; font-weight: bold; margin-right: auto; font-size: 1.15em; }
-.brand span { color: #9f0; }
+.brand span { color: #c1acff; }
 .site-header a:hover, #footer a:hover { color: white; text-decoration: underline; text-underline-offset: .3em; }
-a:focus-visible { outline: 2px solid #9f0; outline-offset: 3px; }
+a:focus-visible { outline: 2px solid #c1acff; outline-offset: 3px; }
 main { padding-top: 3.5rem; }
-main:has(#intro) { padding-top: 0; }
-#intro, #community { padding-top: 5rem; }
 #footer { border-top: 1px solid #292929; scroll-snap-align: end; }
 .footer-inner {
   padding-block: 2.5rem;
@@ -58,48 +46,53 @@ main:has(#intro) { padding-top: 0; }
   .site-header nav { gap: .45rem; font-size: .68rem; width: 96%; }
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-width: 769px) and (pointer: fine) {
-  .discord-art { filter: url(#water); }
-}
-
-/* Keep snap positions stable while mobile browser controls collapse. */
-@media (max-width: 768px), (pointer: coarse) {
-  #intro, #community { min-height: 100svh; scroll-snap-stop: normal; }
-  #community { overflow-x: clip; }
-  #intro .crt-glass::before { display: none; }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .discord-rings { animation: discord-ripple 4s ease-in-out infinite alternate; }
-  }
-}
-
-@keyframes discord-ripple {
-  from { transform: scale(.96); opacity: .72; }
-  to { transform: scale(1.04); opacity: 1; }
-}
-
-@media (max-width: 26rem) {
+@media (max-width: 36rem) {
   .site-header .brand { display: none; }
   .site-header nav { justify-content: space-between; }
 }
 
-.launcher { display:flex; flex-wrap:wrap; justify-content:center; align-self:center; gap:.25rem 1.25rem; margin-top:1.25rem; font-size:clamp(.72rem,2vw,.9rem) }
-.launcher a { padding:.8rem 0 }
-.launcher a:before { content:"/"; color:#9f0 }
-.launcher a:hover { color:#9f0 }
 .sheet { padding:clamp(3rem,8vw,6rem) 0; min-height:75svh; overflow-wrap:anywhere }
-.sheet small { color:#9f0; letter-spacing:.12em; text-transform:uppercase }
+.sheet small { color:#c1acff; letter-spacing:.12em; text-transform:uppercase }
 .sheet h1 { font-size:clamp(2rem,7vw,4.75rem); line-height:1.1; font-weight:700; letter-spacing:-.065em; margin:1rem 0 2rem }
 .sheet h2,.sheet summary { font-size:clamp(1.15rem,3vw,1.65rem); font-weight:bold; letter-spacing:-.04em; margin:1rem 0 }
 .sheet p { color:#ccc; max-width:65ch; line-height:1.75; margin:1rem 0 }
 .sheet article,.sheet details { border-top:1px solid #383838; padding:1rem 0; margin-top:1.75rem }
 .sheet summary { cursor:pointer }
-.sheet a,.sheet button { display:inline-block; color:#b6ff54; margin:.4rem 1rem .4rem 0; padding:.65rem 0; cursor:pointer; text-decoration:underline; text-underline-offset:.3em }
-.sheet button,.sheet .action { background:#adff30; color:black; padding:.85rem 1rem; text-decoration:none; font-weight:bold; border-radius:4px }
+.sheet a,.sheet button { display:inline-block; color:#c1acff; margin:.4rem 1rem .4rem 0; padding:.65rem 0; cursor:pointer; text-decoration:underline; text-underline-offset:.3em }
+.sheet button,.sheet .action { background:#c1acff; color:black; padding:.85rem 1rem; text-decoration:none; font-weight:bold; border-radius:4px }
 .sheet :is(a,button,summary):hover { filter:brightness(.8) }
 .sheet :is(select,textarea,input,pre) { display:block; width:100%; padding:1rem; background:#111; border:1px solid #444; margin:.6rem 0 1.5rem; border-radius:5px; overflow:auto }
-.sheet pre { color:#adff30 }
+.sheet pre { color:#c1acff }
 .sheet .screen { background:repeating-linear-gradient(#ffffff06 0 1px, transparent 1px 4px),#081610; border:1px solid #365239; padding:clamp(1rem,4vw,3rem); text-align:center; border-radius:1rem }
 .screen p { margin:1rem auto }
 .sheet .screen button { margin:.3rem }
 @media print { .site-header,#footer,.skip,.sheet .action {display:none} body,.sheet :is(p,a,small){background:white;color:black} main,.sheet {padding:0} .sheet article {break-inside:avoid} }
+
+:root {color-scheme:dark;scroll-padding-top:5rem}
+body {background:radial-gradient(ellipse 58rem 48rem at 12% 0,#211d34,transparent),#101015;color:#f5f3fa}
+.site-header {background:#101015f5}
+.site-header nav {min-height:4rem}
+.site-header,.footer-inner,small,.portfolio a,.sheet a {font-family:inherit}
+.portfolio,.sheet {font-family:system-ui,sans-serif;line-height:1.6}
+.portfolio {display:grid;grid-template-columns:40% 1fr;gap:10%;padding:clamp(4rem,9vw,8rem) 0}
+.identity {position:sticky;top:7rem;align-self:start}
+.identity h1 {font-weight:750;letter-spacing:-.075em;font-size:clamp(4rem,7vw,6.3rem);line-height:.95;margin:1.1rem 0 1.6rem}
+.identity span,.portfolio small,.portfolio a {color:#c1acff}
+.portfolio h2,.sheet h2 {font-size:1.52rem;letter-spacing:-.04em;font-weight:650}
+.portfolio p,.sheet p {color:#bcbac8;font-size:1.06rem;line-height:1.72;margin:.8rem 0}
+.portfolio :is(a,small),.sheet :is(a,small){font: .86rem/1.6 ui-monospace,monospace}
+.portfolio small,.sheet small {font-size:.76rem;letter-spacing:.09em;text-transform:uppercase}
+.portfolio a {display:inline-block;margin-right:1.4rem;padding:.7rem 0}
+.portfolio a:hover {text-decoration:underline;text-underline-offset:5px}
+.portfolio .action {background:#c1acff;color:#14111f;margin:1rem 0;padding:.9rem 1.25rem;border-radius:.45rem;font-weight:bold}
+.feed section+section {margin-top:3.4rem}
+.feed article,.sheet article {border-top:1px solid #353441;margin:1.15rem 0 0;padding:1.5rem 0 .5rem}
+.portfolio h3,.sheet h3 {font-size:1.3rem;line-height:1.32;font-weight:650;letter-spacing:-.03em;margin-top:.4rem}
+.sheet {max-width:760px;margin:auto}
+.sheet h2 {margin-top:2rem}
+@media(max-width:760px),(max-height:680px){
+.portfolio{display:block}.identity{position:static;margin-bottom:3rem}
+.identity h1 br{display:none}.identity h1{font-size:clamp(3.3rem,12vw,5rem)}
+}
+@media(max-width:36rem){.site-header nav{gap:0;width:94%;font-size:clamp(.65rem,3.25vw,.87rem)}}
+@media print{body,.sheet p{background:white;color:black}}

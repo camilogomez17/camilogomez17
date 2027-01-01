@@ -63,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           crossOrigin="anonymous"
         ></script>
       </head>
-      <body className={`bg-black text-white ${mono.className}`}>
+      <body className={`text-white ${mono.className}`}>
         <a className="skip" href="#content">Skip to content</a>
         <header className="site-header">
           <nav aria-label="Main">
@@ -71,10 +71,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/">Home</Link>
             <Link href="/about">About</Link>
             <Link href="/projects">Projects</Link>
+            <Link href="/resume">Résumé</Link>
             <Link href="/contact">Contact</Link>
           </nav>
         </header>
-        <main id="content" tabIndex={-1} className="mx-auto w-[88%] max-w-[860px]">{children}</main>
+        <main id="content" tabIndex={-1} className="mx-auto w-[88%] max-w-[1060px]">{children}</main>
         <footer id="footer">
           <div className="footer-inner">
             <div>
