@@ -1,3 +1,4 @@
+import { profile } from "./profile";
 import "./globals.css";
 import { JetBrains_Mono } from "next/font/google";
 
@@ -62,7 +63,35 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         ></script>
       </head>
       <body className={`bg-black text-white ${mono.className}`}>
-        <main className="mx-auto w-[88%] max-w-[860px]">{children}</main>
+        <a className="skip" href="#content">Skip to content</a>
+        <header className="site-header">
+          <nav aria-label="Main">
+            <a className="brand" href="/#intro">c6m1lo<span aria-hidden="true">_</span></a>
+            <a href="/#community">Discord</a>
+            <a href="#footer">Links</a>
+            <a href={`mailto:${profile.email}`}>Contact</a>
+          </nav>
+        </header>
+        <main id="content" tabIndex={-1} className="mx-auto w-[88%] max-w-[860px]">{children}</main>
+        <footer id="footer">
+          <div className="footer-inner">
+            <div>
+              <strong>{profile.name}</strong>
+              <p>Web developer · New York, NY</p>
+            </div>
+            <nav aria-label="Explore">
+              <h2>Explore</h2>
+              <a href="/#intro">Home ↑</a>
+              <a href="/#community">Discord</a>
+              <a href="/sitemap.xml">Sitemap</a>
+            </nav>
+            <nav aria-label="Connect">
+              <h2>Connect</h2>
+              <a href="https://github.com/camilogomez17">GitHub ↗</a>
+              <a href={`mailto:${profile.email}`}>Email ↗</a>
+            </nav>
+          </div>
+        </footer>
       </body>
     </html>
   );
