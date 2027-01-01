@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      { source: "/studio.html", destination: "/", permanent: false },
+      { source: "/Camilo_Gomez_Master_Resume.pdf", destination: "/resume", permanent: false },
+    ];
+  },
   async rewrites() {
     return {
       beforeFiles: [{

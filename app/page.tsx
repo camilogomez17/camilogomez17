@@ -1,23 +1,17 @@
-import Link from "next/link";
-import {profile} from "./profile";
-import {Work,Experience} from "./Work";
-
-export const metadata={title:"Front-end Developer",alternates:{canonical:"/"}};
-export default function Home(){
- return <div className="portfolio" id="intro">
- <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"Person",name:profile.name,url:profile.url,jobTitle:profile.jobTitle})}}/>
- <div className="identity">
- <small>New York, NY</small>
- <h1>Camilo <br/>Gomez<span>.</span></h1>
- <h2>Front-end developer</h2>
- <p>I build bilingual websites and tools for everyday tasks. I’m studying software engineering at The Marcy Lab School.</p>
- <Link className="action" href="/resume">View résumé →</Link>
- <div><a href="https://github.com/camilogomez17">GitHub ↗</a><Link href="/contact">Contact →</Link></div>
- </div>
- <div className="feed">
- <section><h2>About me</h2><p>As a medical interpreter, I learned to listen for the question behind the words. Now I use that habit to design software. For a hotel guest, the important question might be as simple as “Can I book this room for four?”</p><Link href="/about">More about me →</Link></section>
- <section><h2>Selected projects</h2><Work limit={3}/><Link href="/projects">All projects →</Link></section>
- <section><h2>Experience</h2><Experience limit={2}/><Link href="/resume">Full résumé →</Link></section>
- <section id="community"><h2>Learn with me</h2><p>Read my Python notes or bring a coding question to the software engineering community.</p><Link href="/library">Field notes →</Link><a href="https://discord.gg/tNZKV2GVR">Join Discord ↗</a></section>
- </div></div>
-}
+import Image from "next/image";
+import Studio from "./Studio";
+export const metadata={title:"Camilo Studio",description:"Web design and development for local businesses in New York City. Websites in English and Spanish.",alternates:{canonical:"/"}};
+export default function Home(){return <Studio>
+<nav id="top"><a className="brand" href="#top"><span className="mark"></span>Camilo Studio</a><div className="row"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="/resume">Résumé</a></div><a className="btn" href="#contact">Let’s talk <span>↗</span></a></nav>
+<header><div><small>Available for new projects</small><h1>Websites built<br/>for business.</h1><p>New York web design and development studio helping local businesses turn visits into bookings and inquiries.</p><div className="row"><a className="btn" href="#contact">Start a project <span>↗</span></a><a href="#work">View work　↓</a></div></div><Image src="/silver-form.jpg" width={1080} height={1080} alt="" priority unoptimized/></header>
+<div className="paper"><section id="work"><h2>Selected work</h2>
+<article><div><h3>Hotel BlueThree</h3><p>A bilingual hotel website where guests can compare rooms and request a stay through WhatsApp.</p></div><a href="https://hotelbluethree.vercel.app">Visit site ↗</a></article>
+<article><div><h3>Calle 82 Nails &amp; Beauty Spa</h3><p>A mobile service menu with direct links for appointments, directions and calls to the salon.</p></div></article>
+<article><div><h3>Golden Tree Jewelry</h3><p>A product gallery that keeps jewelry in view as shoppers swipe through portrait photos.</p></div></article></section></div>
+<section id="services"><h2>Services</h2>
+<details><summary>Website design</summary><p>We map out what customers need to know, then design the pages around their next step, from checking a menu to booking a room.</p></details>
+<details><summary>Web development</summary><p>We build responsive pages, connect booking and contact tools, and test the experience across screen sizes before launch.</p></details>
+<details><summary>Redesigns &amp; ongoing care</summary><p>Already have a site? We can simplify navigation, fix mobile layouts and keep your services and photos current.</p></details></section>
+<div className="paper"><section id="about"><h2>Behind the studio</h2><p>I’m Camilo Gomez, a web developer based in New York City. I work directly with business owners to build websites in English and Spanish.</p><a href="#contact">Work with me ↓</a>　<a href="/resume">Read résumé ↗</a></section></div>
+<section id="contact"><h2>Let’s talk about your project.</h2><p>Tell me about your business, what you’d like your site to do and when you’d like to launch.</p><a href="mailto:jgomezval@icloud.com?subject=Website%20project">jgomezval@icloud.com ↗</a></section>
+<section className="more"><a href="/resume">Résumé ↗</a><a href="/projects">Projects ↗</a><a href="/library">Library ↗</a><a href="/arcade">Arcade ↗</a></section><footer>© 2027 Camilo Studio<a href="#services">Services</a><a href="#about">About</a><a href="#top">Back to top ↑</a></footer></Studio>}
