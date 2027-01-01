@@ -77,3 +77,8 @@ main:has(#intro) { padding-top: 0; }
   from { transform: scale(.96); opacity: .72; }
   to { transform: scale(1.04); opacity: 1; }
 }
+
+@media (max-width: 26rem) {
+  .site-header .brand { display: none; }
+  .site-header nav { justify-content: space-between; }
+}

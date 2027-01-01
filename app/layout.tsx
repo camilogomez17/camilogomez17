@@ -67,9 +67,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#content">Skip to content</a>
         <header className="site-header">
           <nav aria-label="Main">
-            <Link className="brand" href="/#intro">c6m1lo<span aria-hidden="true">_</span></Link>
-            <Link href="/#community">Discord</Link>
-            <a href="#footer">Links</a>
+            <span className="brand">c6m1lo<span aria-hidden="true">_</span></span>
+            <Link href="/">Home</Link>
+            <Link href="/about">About</Link>
+            <Link href="/projects">Projects</Link>
             <a href={`mailto:${profile.email}`}>Contact</a>
           </nav>
         </header>
