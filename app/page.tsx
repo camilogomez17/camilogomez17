@@ -14,9 +14,7 @@ const stops = [
   ["Server & tools", "Node.js", "Express", "Python", "TypeScript"],
 ];
 const work = [
-  ["River Crown", "Next.js · TypeScript", "Rule a kingdom one decision at a time. See new homes rise, borders shift and your choices carry into the next reign.", "/river-crown", "Play"],
   ["Hotel BlueThree", "Next.js · Client work", "Compare rooms in English or Spanish, then send dates and guest counts to the hotel through WhatsApp.", "https://hotelbluethree.vercel.app", "Visit"],
-  ["iProgram", "Interactive map", "Find a place to code in New York City by checking seating, outlets, restrooms and opening hours.", "/projects", ""],
   ["Rock Paper Scissors", "Python · pytest", "A command-line game that uses modular arithmetic to decide the winner and tracks results across rounds.", "https://github.com/camilogomez17/rock_paper_scissors", "Source"]
 ];
 export default function Portfolio(){
@@ -54,7 +52,7 @@ export default function Portfolio(){
  <h2 id="projects">ls projects/</h2>
  {work.map(([name,tech,desc,url,label])=><article key={name}>
  <details><summary>{name}<small>{tech}</small></summary>
- <p>{desc} <Link href={url}>{label||"Projects"} ↗</Link></p></details></article>)}
+ <p>{desc} <Link href={url}>{label} ↗</Link></p></details></article>)}
  <Prompt/>
  <div className="links"><a href="https://github.com/camilogomez17">GitHub</a><a href="mailto:jgomezval@icloud.com">Email</a><Link href="/projects">All projects</Link></div>
  </div>

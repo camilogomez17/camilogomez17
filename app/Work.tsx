@@ -4,7 +4,6 @@ const projects = [
  ["Hotel BlueThree", "Hospitality", "Guests can compare rooms in English or Spanish and send their dates and guest count straight to the hotel through WhatsApp.", "https://hotelbluethree.vercel.app", "Visit site"],
  ["Medical transcription & translation", "Language tools", "A workspace for transcribing clinical conversations, translating medical terminology and exporting the text."],
  ["Household planner", "Productivity", "A shared calendar connects meal plans, grocery inventory and chores so household members can see what needs doing."],
- ["iProgram", "NYC map", "A map of places to code in New York, with practical details like seating, power outlets, restrooms and opening hours."],
  ["Noise Gate", "Audio", "An audio processor that quiets low-level background noise between louder sounds."],
  ["Rock Paper Scissors", "Python & TypeScript", "A game built around modular arithmetic, with a playable first-to-five browser edition.", "/arcade", "Play game"]
 ];
