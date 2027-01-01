@@ -1,4 +1,3 @@
-import Guidebook from "./Guidebook";
 import { profile } from "./profile";
 import Reveal from "./Reveal";
 
@@ -10,39 +9,7 @@ export const metadata = {
 
 const { email } = profile;
 
-const packages = [
-  { price: 150, name: "Landing page", detail: "One page with your offer and a contact link." },
-  { price: 250, name: "Business site", detail: "Up to three pages for your services, story and contact info." },
-  { price: 500, name: "Custom site", detail: "Up to five pages with a gallery and an inquiry form." },
-];
-
 const panel = "relative flex min-h-dvh snap-start snap-always flex-col items-start justify-center pt-14 pb-24";
-function Cash({ price }: { price: number }) {
-  const bills = Array.from({ length: Math.ceil(price / 100) }, (_, i) =>
-    Math.min(100, price - i * 100)
-  );
-
-  return (
-    <svg aria-hidden="true" viewBox="0 0 180 122" className="w-full drop-shadow-lg motion-safe:transition-transform group-hover:-rotate-3 group-focus-visible:-rotate-3">
-      {bills.map((value, i) => {
-        const offset = i - (bills.length - 1) / 2;
-        return (
-          <g key={i} transform={`translate(${22 + offset * 5} ${32 + offset * 12}) rotate(${offset * 5 - 4} 68 29)`}
-            fill={value === 50 ? "#733c2a" : "#194337"} fontFamily="Georgia, serif" fontWeight="bold">
-            <rect y="3" width="136" height="58" fill="#050b08" opacity=".6" />
-            <rect width="136" height="58" fill={value === 50 ? "#efcfaa" : "#cdd5b7"} stroke="#514932" />
-            <rect x="4" y="4" width="128" height="50" fill="none" stroke="currentColor" strokeWidth="2" className="text-black/50" />
-            <path d="M9 19H127 M9 39H127" stroke="#302c20" strokeDasharray="1 2" />
-            <ellipse cx="68" cy="29" rx="20" ry="23" />
-            <text x="68" y="38" textAnchor="middle" fontSize="28" fill="#fff1cb">$</text>
-            <text x="8" y="16" fontSize="12">{value}</text>
-            <text x="128" y="50" textAnchor="end" fontSize="12">{value}</text>
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
 const cue = "absolute bottom-4 flex min-h-11 items-center gap-3 text-sm text-neutral-400 hover:text-white";
 
 export default function HomePage() {
@@ -213,7 +180,7 @@ export default function HomePage() {
           <div aria-hidden="true" className="mx-auto h-[4cqw] w-[48%] bg-linear-to-b from-[#555149] to-[#b1aca0]" />
           <div aria-hidden="true" className="mx-auto h-[4cqw] w-[65%] rounded-t-[50%] bg-linear-to-b from-[#d7d3c7] to-[#88857c]" />
         </div>
-        <a href="#community" className={cue}>01 / 04 · Discord ↓</a>
+        <a href="#community" className={cue}>01 / 02 · Discord ↓</a>
       </section>
       <section id="community" className={panel} aria-labelledby="community-title">
         <svg aria-hidden="true" className="absolute size-0">
@@ -249,91 +216,7 @@ export default function HomePage() {
           className="relative self-center rounded-full bg-[#5865f2] px-6 py-3 font-bold text-white hover:bg-[#4752c4]">
           Join Discord ↗
         </a>
-        <a href="#websites" className={cue}>02 / 04 · Website packages ↓</a>
-      </section>
-      <section id="websites" className={panel} aria-labelledby="websites-title">
-        <div className="w-full text-[#ffda87]">
-          <h2 id="websites-title" className="text-center font-serif text-[clamp(1.75rem,7.7vw,4.9rem)] leading-none font-black italic tracking-tighter uppercase [text-shadow:2px_3px_0_#8a2715]">
-            Need a website?
-          </h2>
-          <p className="my-5 text-center text-sm text-[#ecdcc2]">Pick a deal to email me about your site.</p>
-          <div className="rounded-[2rem] border border-[#865033] p-2 sm:p-4"
-            style={{ background: "repeating-linear-gradient(5deg, #ffffff08 0 1px, transparent 2px 6px), linear-gradient(115deg,#32180f,#774026 34%,#31170e 72%,#58301b)" }}>
-            <table aria-labelledby="websites-title" className="w-full table-fixed border-separate border-spacing-0 overflow-hidden rounded-3xl border-2 border-[#b38448] text-left"
-              style={{ background: "radial-gradient(ellipse at center, #214337, #091a15 90%)" }}>
-              <tbody>
-                {packages.map(({ price, name, detail }) => (
-                  <tr key={price} className="[&:not(:last-child)_td]:border-b [&_td]:border-[#d9b77155]">
-                    <td className="p-0">
-                      <a href={`mailto:${email}?subject=${encodeURIComponent(name + " inquiry — $" + price)}`}
-                        className="group relative isolate grid grid-cols-[28%_1fr] items-center gap-x-3 px-3 py-4 focus-visible:outline-2 focus-visible:-outline-offset-4 sm:grid-cols-[21%_1fr_auto] sm:gap-x-6 sm:px-7">
-                        <span aria-hidden="true" className="absolute inset-0 -z-10 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100 motion-safe:transition-opacity motion-safe:duration-300"
-                          style={{ background: "radial-gradient(ellipse 65% 115% at 38% 35%, #ffcf664f, #ffbf3920 55%, #0007)" }} />
-                        <span className="row-span-2 sm:row-span-1"><Cash price={price} /></span>
-                        <strong className="font-serif text-2xl font-black italic tracking-tight text-[#ffcb4a] sm:col-start-3 sm:row-start-1 sm:text-5xl">
-                          ${price} <span aria-hidden="true" className="text-base">↗</span>
-                        </strong>
-                        <span className="sm:col-start-2 sm:row-start-1">
-                          <strong className="text-sm font-bold uppercase sm:text-lg">{name}</strong>
-                          <span className="mt-1 block text-xs leading-relaxed text-[#ede7d4] sm:text-sm">{detail}</span>
-                        </span>
-                      </a>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <a href="#guidebook" className={cue}>03 / 04 · Guidebook ↓</a>
-      </section>
-      <section id="guidebook" className={panel} aria-labelledby="guidebook-title">
-        <h2 id="guidebook-title" className="sr-only">Software Engineering Guidebook</h2>
-        <Guidebook>
-          <div className="mx-auto py-[0.6em] text-[min(7.4vw,5svh,2.65rem)] [perspective:36em]">
-            <div
-              className="relative aspect-[17/22] w-[10em]"
-              style={{ transformStyle: "preserve-3d", transform: "rotateX(12deg) rotateY(-24deg) rotateZ(-3deg)" }}
-            >
-              {/* Back board, binding and exposed paper edges */}
-              <div aria-hidden="true" className="absolute inset-0 rounded-[0.12em] border border-neutral-500 bg-neutral-800"
-                style={{ transform: "translateZ(-0.7em)" }} />
-              <div aria-hidden="true" className="absolute inset-y-0 left-0 w-[1.4em] bg-neutral-800"
-                style={{ transform: "translateX(-50%) rotateY(-90deg)" }} />
-              <div aria-hidden="true" className="absolute inset-y-[0.12em] right-[0.12em] w-[1.24em]"
-                style={{
-                  transform: "translateX(50%) rotateY(90deg)",
-                  background: "linear-gradient(#0002, transparent 30%, #0003), repeating-linear-gradient(90deg, #e8e5da 0 2px, #c4c0b5 2px 3px)",
-                }} />
-              <div aria-hidden="true" className="absolute inset-x-[0.12em] bottom-[0.12em] h-[1.24em]"
-                style={{
-                  transform: "translateY(50%) rotateX(-90deg)",
-                  background: "repeating-linear-gradient(#aaa79f 0 2px, #85827b 2px 3px)",
-                }} />
-              <div aria-hidden="true" className="absolute inset-y-0 right-0 w-[0.08em] bg-neutral-500"
-                style={{ transform: "translateX(50%) rotateY(90deg) translateX(-0.66em)" }} />
-              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[0.08em] bg-neutral-700"
-                style={{ transform: "translateY(50%) rotateX(-90deg) translateY(-0.66em)" }} />
-              <div
-                className="absolute inset-0 rounded-[0.12em] border border-neutral-600 pt-[2em] pl-[1.25em]"
-                style={{
-                  transform: "translateZ(0.7em)",
-                  background: "linear-gradient(90deg, #0007, #fff1 3%, transparent 6%, #0008 7%, #ffffff12 8%, transparent 9%), linear-gradient(135deg, #303034, #151517 65%, #101012)",
-                }}
-              >
-                <div className="text-[1.14em] leading-[1.16] font-bold tracking-[-0.06em]">
-                  Software<br />Engineering<br />Guidebook
-                </div>
-                {/* TypeScript mark from devicons/devicon, icons/typescript/typescript-original.svg */}
-                <svg className="mt-[0.9em] size-[1.45em]" role="img" aria-label="TypeScript" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-                  <path fill="#fff" d="M22.67 47h99.67v73.67H22.67z"/>
-                  <path data-name="original" fill="#007acc" d="M1.5 63.91v62.5h125v-125H1.5zm100.73-5a15.56 15.56 0 017.82 4.5 20.58 20.58 0 013 4c0 .16-5.4 3.81-8.69 5.85-.12.08-.6-.44-1.13-1.23a7.09 7.09 0 00-5.87-3.53c-3.79-.26-6.23 1.73-6.21 5a4.58 4.58 0 00.54 2.34c.83 1.73 2.38 2.76 7.24 4.86 8.95 3.85 12.78 6.39 15.16 10 2.66 4 3.25 10.46 1.45 15.24-2 5.2-6.9 8.73-13.83 9.9a38.32 38.32 0 01-9.52-.1 23 23 0 01-12.72-6.63c-1.15-1.27-3.39-4.58-3.25-4.82a9.34 9.34 0 011.15-.73L82 101l3.59-2.08.75 1.11a16.78 16.78 0 004.74 4.54c4 2.1 9.46 1.81 12.16-.62a5.43 5.43 0 00.69-6.92c-1-1.39-3-2.56-8.59-5-6.45-2.78-9.23-4.5-11.77-7.24a16.48 16.48 0 01-3.43-6.25 25 25 0 01-.22-8c1.33-6.23 6-10.58 12.82-11.87a31.66 31.66 0 019.49.26zm-29.34 5.24v5.12H56.66v46.23H45.15V69.26H28.88v-5a49.19 49.19 0 01.12-5.17C29.08 59 39 59 51 59h21.83z"/>
-                </svg>
-              </div>
-            </div>
-          </div>
-        </Guidebook>
-        <a href="#intro" className={cue}>04 / 04 · Back to top ↑</a>
+        <a href="#intro" className={cue}>02 / 02 · Back to top ↑</a>
       </section>
     </>
   );
