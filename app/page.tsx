@@ -1,5 +1,5 @@
 export const metadata = {
-  description: "Camilo Gomez’s technology stack, websites and contact links.",
+  description: "Camilo Gomez’s technology stack, websites, apps and contact links.",
 };
 
 const technologies = [
@@ -30,75 +30,124 @@ const websites = [
   { name: "Marcy Notebook", repo: "marcy-notebook", href: "https://marcy-notebook.vercel.app" },
 ];
 
+function Introduction() {
+  return (
+    <>
+      <h1 className="text-center font-sans text-[clamp(2.5rem,8vw,5rem)] leading-tight font-semibold tracking-[-.065em]">
+        Camilo Gomez
+      </h1>
+      <ul aria-label="Technologies" className="my-6 grid grid-cols-3 gap-x-2 gap-y-5 sm:my-12 sm:grid-cols-6 sm:gap-y-12">
+        {technologies.map(({ name, logo }) => (
+          <li key={name} className="flex flex-col items-center gap-3">
+            {logo}
+            <span className="text-xs font-medium text-[#b9c2cc] sm:text-sm">{name}</span>
+          </li>
+        ))}
+      </ul>
+      <nav aria-label="Contact" className="flex justify-center gap-3 text-[#d1d6df]">
+        <a href="https://github.com/camilogomez17" aria-label="Camilo Gomez on GitHub" title="GitHub"
+          className="grid size-11 place-items-center rounded-lg hover:text-[#c3a3ff]">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 018 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8Z"/>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/camilogomezvalencia" aria-label="Camilo Gomez on LinkedIn" title="LinkedIn"
+          className="grid size-11 place-items-center rounded-lg hover:text-[#70b5f9]">
+          <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
+            <path fillRule="evenodd" d="M1.77 0h20.46A1.77 1.77 0 0 1 24 1.77v20.46A1.77 1.77 0 0 1 22.23 24H1.77A1.77 1.77 0 0 1 0 22.23V1.77A1.77 1.77 0 0 1 1.77 0ZM5.34 3.29a2.06 2.06 0 1 0 0 4.12 2.06 2.06 0 0 0 0-4.12ZM3.56 8.99h3.56v11.45H3.56ZM9.35 8.99h3.41v1.56h.05c.47-.9 1.63-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35Z"/>
+          </svg>
+        </a>
+        <a href="mailto:jgomezval@icloud.com" aria-label="Email Camilo Gomez" title="Email"
+          className="grid size-11 place-items-center rounded-lg hover:text-[#83d9ff]">
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
+            <rect x="2" y="4.5" width="20" height="15" rx="2.5"/>
+            <path d="m3 6 9 7 9-7"/>
+          </svg>
+        </a>
+      </nav>
+    </>
+  );
+}
+
+type Project = {
+  name: string;
+  href: string;
+  repo?: string;
+  icon?: React.ReactNode;
+};
+
+const apps: Project[] = [
+  {
+    name: "Language Engine",
+    href: "https://github.com/camilogomez17/annotation-translation-engine",
+    icon: (
+      <svg aria-hidden="true" viewBox="0 0 56 56" fill="none" className="size-12 sm:size-14">
+        <rect width="56" height="56" rx="15" fill="#88e8b1" />
+        <g stroke="#102b25" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M11 28v4m6-11v14m6-21v27m6-21v10m6-7v4m6-9v9" />
+          <path d="M32 36h13m-13 6h8" />
+        </g>
+      </svg>
+    ),
+  },
+];
+
+function ProjectGrid({ projects }: { projects: Project[] }) {
+  return (
+    <ul className={`mt-10 grid gap-x-3 gap-y-6 sm:mt-16 sm:gap-y-12 ${
+      projects.length === 1 ? "grid-cols-1" : "grid-cols-2 sm:grid-cols-3"
+    }`}>
+      {projects.map(({ name, repo, href, icon }) => (
+        <li key={href}>
+          <a href={href} target="_blank" rel="noopener noreferrer"
+            className="group mx-auto flex w-fit flex-col items-center gap-3 rounded-xl py-2 text-center text-sm font-medium text-[#b9c2cc] hover:text-white">
+            <span className="motion-safe:transition-transform motion-safe:group-hover:scale-110">
+              {icon ?? <img src={`/projects/${repo}.svg`} alt="" width="56" height="56" className="size-12 object-contain sm:size-14" />}
+            </span>
+            <span>{name}<span className="sr-only"> (opens in a new tab)</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Add a section here. Its position determines both navigation arrows.
+const sections = [
+  { id: "intro", title: "Camilo Gomez", projects: null },
+  { id: "websites", title: "My Websites", projects: websites },
+  { id: "apps", title: "My Apps", projects: apps },
+];
+
+function SectionArrow({ target, up = false }: { target: typeof sections[number]; up?: boolean }) {
+  return (
+    <a href={`#${target.id}`} aria-label={`Go to ${target.title}`}
+      className={`${up ? "mb-4" : "mt-4"} grid size-11 place-items-center self-center text-[#b9c2cc] hover:text-white`}>
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d={up ? "m5 15 7-7 7 7" : "m5 9 7 7 7-7"} />
+      </svg>
+    </a>
+  );
+}
+
 export default function Home() {
   return (
     <div id="portfolio" className="mx-auto max-w-[660px] text-[#eef1f6]">
-      <section className="flex min-h-dvh snap-start snap-always flex-col justify-center py-6">
-        <h1 className="text-center font-sans text-[clamp(2.5rem,8vw,5rem)] leading-tight font-semibold tracking-[-.065em]">
-          Camilo Gomez
-        </h1>
-        <ul aria-label="Technologies" className="my-6 grid grid-cols-3 gap-x-2 gap-y-5 sm:my-12 sm:grid-cols-6 sm:gap-y-12">
-          {technologies.map(({ name, logo }) => (
-            <li key={name} className="flex flex-col items-center gap-3">
-              {logo}
-              <span className="text-xs font-medium text-[#b9c2cc] sm:text-sm">{name}</span>
-            </li>
-          ))}
-        </ul>
-        <nav aria-label="Contact" className="flex justify-center gap-3 text-[#d1d6df]">
-          <a href="https://github.com/camilogomez17" aria-label="Camilo Gomez on GitHub" title="GitHub"
-            className="grid size-11 place-items-center rounded-lg hover:text-[#c3a3ff]">
-            <svg aria-hidden="true" width="26" height="26" viewBox="0 0 16 16" fill="currentColor">
-              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 018 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8Z"/>
-            </svg>
-          </a>
-          <a href="https://www.linkedin.com/in/camilogomezvalencia" aria-label="Camilo Gomez on LinkedIn" title="LinkedIn"
-            className="grid size-11 place-items-center rounded-lg hover:text-[#70b5f9]">
-            <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
-              <path fillRule="evenodd" d="M1.77 0h20.46A1.77 1.77 0 0 1 24 1.77v20.46A1.77 1.77 0 0 1 22.23 24H1.77A1.77 1.77 0 0 1 0 22.23V1.77A1.77 1.77 0 0 1 1.77 0ZM5.34 3.29a2.06 2.06 0 1 0 0 4.12 2.06 2.06 0 0 0 0-4.12ZM3.56 8.99h3.56v11.45H3.56ZM9.35 8.99h3.41v1.56h.05c.47-.9 1.63-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35Z"/>
-            </svg>
-          </a>
-          <a href="mailto:jgomezval@icloud.com" aria-label="Email Camilo Gomez" title="Email"
-            className="grid size-11 place-items-center rounded-lg hover:text-[#83d9ff]">
-            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
-              <rect x="2" y="4.5" width="20" height="15" rx="2.5"/>
-              <path d="m3 6 9 7 9-7"/>
-            </svg>
-          </a>
-        </nav>
-        <a href="#websites" aria-label="View my websites" className="mt-4 grid size-11 place-items-center self-center text-[#b9c2cc] hover:text-white">
-          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="m5 9 7 7 7-7" />
-          </svg>
-        </a>
-      </section>
-      <section id="websites" aria-labelledby="websites-title" className="flex min-h-dvh snap-start snap-always flex-col justify-center py-8">
-        <a href="#portfolio" aria-label="Back to Camilo Gomez" className="mb-4 grid size-11 place-items-center self-center text-[#b9c2cc] hover:text-white">
-          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="m5 15 7-7 7 7" />
-          </svg>
-        </a>
-        <h2 id="websites-title" className="text-center text-[clamp(2.5rem,8vw,5rem)] leading-tight font-semibold tracking-[-.065em]">
-          My Websites
-        </h2>
-        <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-6 sm:mt-16 sm:grid-cols-3 sm:gap-y-12">
-          {websites.map(({ name, repo, href }) => (
-            <li key={repo}>
-              <a href={href} target="_blank" rel="noopener noreferrer"
-                className="group flex flex-col items-center gap-3 rounded-xl py-2 text-center text-sm font-medium text-[#b9c2cc] hover:text-white">
-                <img
-                  src={`/projects/${repo}.svg`}
-                  alt=""
-                  width="56"
-                  height="56"
-                  className="size-12 object-contain motion-safe:transition-transform motion-safe:group-hover:scale-110 sm:size-14"
-                />
-                {name}<span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {sections.map(({ id, title, projects }, index) => (
+        <section key={id} id={id} aria-label={title}
+          className="flex min-h-dvh snap-start snap-always flex-col justify-center py-6">
+          {index > 0 && <SectionArrow target={sections[index - 1]} up />}
+          {projects ? (
+            <>
+              <h2 className="text-center text-[clamp(2.5rem,8vw,5rem)] leading-tight font-semibold tracking-[-.065em]">
+                {title}
+              </h2>
+              <ProjectGrid projects={projects} />
+            </>
+          ) : <Introduction />}
+          {index + 1 < sections.length && <SectionArrow target={sections[index + 1]} />}
+        </section>
+      ))}
     </div>
   );
 }
