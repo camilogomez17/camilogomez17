@@ -1,5 +1,5 @@
 export const metadata = {
-  description: "Camilo Gomez’s technology stack and contact links.",
+  description: "Camilo Gomez’s technology stack, websites and contact links.",
 };
 
 const technologies = [
@@ -22,41 +22,83 @@ const technologies = [
   { name: "TypeScript", logo: (<svg aria-hidden="true" className="size-11 sm:size-13" viewBox="0 0 128 128"><path fill="#fff" d="M22.67 47h99.67v73.67H22.67z"/><path data-name="original" fill="#007acc" d="M1.5 63.91v62.5h125v-125H1.5zm100.73-5a15.56 15.56 0 017.82 4.5 20.58 20.58 0 013 4c0 .16-5.4 3.81-8.69 5.85-.12.08-.6-.44-1.13-1.23a7.09 7.09 0 00-5.87-3.53c-3.79-.26-6.23 1.73-6.21 5a4.58 4.58 0 00.54 2.34c.83 1.73 2.38 2.76 7.24 4.86 8.95 3.85 12.78 6.39 15.16 10 2.66 4 3.25 10.46 1.45 15.24-2 5.2-6.9 8.73-13.83 9.9a38.32 38.32 0 01-9.52-.1 23 23 0 01-12.72-6.63c-1.15-1.27-3.39-4.58-3.25-4.82a9.34 9.34 0 011.15-.73L82 101l3.59-2.08.75 1.11a16.78 16.78 0 004.74 4.54c4 2.1 9.46 1.81 12.16-.62a5.43 5.43 0 00.69-6.92c-1-1.39-3-2.56-8.59-5-6.45-2.78-9.23-4.5-11.77-7.24a16.48 16.48 0 01-3.43-6.25 25 25 0 01-.22-8c1.33-6.23 6-10.58 12.82-11.87a31.66 31.66 0 019.49.26zm-29.34 5.24v5.12H56.66v46.23H45.15V69.26H28.88v-5a49.19 49.19 0 01.12-5.17C29.08 59 39 59 51 59h21.83z"/></svg>) },
 ];
 
+const websites = [
+  { name: "Hotel Blue Three", repo: "hotelBlueThree", color: "#62baff",
+    path: "M4 21h16M6 21V4h12v17M10 21v-5h4v5M10 8h.5m3 0h.5M10 12h.5m3 0h.5" },
+  { name: "Blanco Mar Hotel", repo: "blanco-mar-hotel", color: "#64dfdf",
+    path: "M7 11a5 5 0 0 1 10 0M12 2v1M4 5l1 1m15-1-1 1M2 14q2.5-2 5 0t5 0 5 0 5 0M2 19q2.5-2 5 0t5 0 5 0 5 0" },
+  { name: "Golden Tree", repo: "golden-tree", color: "#f4c765",
+    path: "M12 21V10m-3 2 3 3 4-4M8 21h8M8 17a5 5 0 0 1-2-9 6 6 0 0 1 12 0 5 5 0 0 1-2 9" },
+  { name: "Nails and Beauty Spa", repo: "nails-and-beauty", color: "#f5a3c4",
+    path: "M12 19Q4 12 12 3q8 9 0 16ZM8.5 11Q6 9 2 9q0 11 10 11T22 9q-4 0-6.5 2" },
+  { name: "Household", repo: "householdApp", color: "#88e8b1",
+    path: "M2 11 12 2l10 9M5 9v12h14V9M10 21v-7h4v7" },
+  { name: "Marcy Notebook", repo: "marcy-notebook", color: "#c3a3ff",
+    path: "M5 3h15v18H5zM3 7h4m-4 5h4m-4 5h4M11 8h5m-5 4h3" },
+];
+
 export default function Home() {
   return (
-    <div className="mx-auto flex min-h-svh max-w-[660px] flex-col justify-center py-12 text-[#eef1f6]">
-      <h1 className="text-center font-sans text-[clamp(2.5rem,8vw,5rem)] leading-tight font-semibold tracking-[-.065em]">
-        Camilo Gomez
-      </h1>
-      <ul aria-label="Technologies" className="my-12 grid grid-cols-3 gap-x-2 gap-y-9 sm:my-16 sm:grid-cols-6 sm:gap-y-12">
-        {technologies.map(({ name, logo }) => (
-          <li key={name} className="flex flex-col items-center gap-3">
-            {logo}
-            <span className="text-xs font-medium text-[#b9c2cc] sm:text-sm">{name}</span>
-          </li>
-        ))}
-      </ul>
-      <nav aria-label="Contact" className="flex justify-center gap-3 text-[#d1d6df]">
-        <a href="https://github.com/camilogomez17" aria-label="Camilo Gomez on GitHub" title="GitHub"
-          className="grid size-11 place-items-center rounded-lg hover:text-[#c3a3ff]">
-          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 16 16" fill="currentColor">
-            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 018 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8Z"/>
+    <div id="portfolio" className="mx-auto max-w-[660px] text-[#eef1f6]">
+      <section className="flex min-h-dvh snap-start snap-always flex-col justify-center py-6">
+        <h1 className="text-center font-sans text-[clamp(2.5rem,8vw,5rem)] leading-tight font-semibold tracking-[-.065em]">
+          Camilo Gomez
+        </h1>
+        <ul aria-label="Technologies" className="my-6 grid grid-cols-3 gap-x-2 gap-y-5 sm:my-12 sm:grid-cols-6 sm:gap-y-12">
+          {technologies.map(({ name, logo }) => (
+            <li key={name} className="flex flex-col items-center gap-3">
+              {logo}
+              <span className="text-xs font-medium text-[#b9c2cc] sm:text-sm">{name}</span>
+            </li>
+          ))}
+        </ul>
+        <nav aria-label="Contact" className="flex justify-center gap-3 text-[#d1d6df]">
+          <a href="https://github.com/camilogomez17" aria-label="Camilo Gomez on GitHub" title="GitHub"
+            className="grid size-11 place-items-center rounded-lg hover:text-[#c3a3ff]">
+            <svg aria-hidden="true" width="26" height="26" viewBox="0 0 16 16" fill="currentColor">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 018 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8Z"/>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/camilogomezvalencia" aria-label="Camilo Gomez on LinkedIn" title="LinkedIn"
+            className="grid size-11 place-items-center rounded-lg hover:text-[#70b5f9]">
+            <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
+              <path fillRule="evenodd" d="M1.77 0h20.46A1.77 1.77 0 0 1 24 1.77v20.46A1.77 1.77 0 0 1 22.23 24H1.77A1.77 1.77 0 0 1 0 22.23V1.77A1.77 1.77 0 0 1 1.77 0ZM5.34 3.29a2.06 2.06 0 1 0 0 4.12 2.06 2.06 0 0 0 0-4.12ZM3.56 8.99h3.56v11.45H3.56ZM9.35 8.99h3.41v1.56h.05c.47-.9 1.63-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35Z"/>
+            </svg>
+          </a>
+          <a href="mailto:jgomezval@icloud.com" aria-label="Email Camilo Gomez" title="Email"
+            className="grid size-11 place-items-center rounded-lg hover:text-[#83d9ff]">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
+              <rect x="2" y="4.5" width="20" height="15" rx="2.5"/>
+              <path d="m3 6 9 7 9-7"/>
+            </svg>
+          </a>
+        </nav>
+        <a href="#websites" aria-label="View my websites" className="mt-4 grid size-11 place-items-center self-center text-[#b9c2cc] hover:text-white">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="m5 9 7 7 7-7" />
           </svg>
         </a>
-        <a href="https://www.linkedin.com/in/camilogomezvalencia" aria-label="Camilo Gomez on LinkedIn" title="LinkedIn"
-          className="grid size-11 place-items-center rounded-lg hover:text-[#70b5f9]">
-          <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
-            <path fillRule="evenodd" d="M1.77 0h20.46A1.77 1.77 0 0 1 24 1.77v20.46A1.77 1.77 0 0 1 22.23 24H1.77A1.77 1.77 0 0 1 0 22.23V1.77A1.77 1.77 0 0 1 1.77 0ZM5.34 3.29a2.06 2.06 0 1 0 0 4.12 2.06 2.06 0 0 0 0-4.12ZM3.56 8.99h3.56v11.45H3.56ZM9.35 8.99h3.41v1.56h.05c.47-.9 1.63-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35Z"/>
-          </svg>
-        </a>
-        <a href="mailto:jgomezval@icloud.com" aria-label="Email Camilo Gomez" title="Email"
-          className="grid size-11 place-items-center rounded-lg hover:text-[#83d9ff]">
-          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
-            <rect x="2" y="4.5" width="20" height="15" rx="2.5"/>
-            <path d="m3 6 9 7 9-7"/>
-          </svg>
-        </a>
-      </nav>
+      </section>
+      <section id="websites" aria-labelledby="websites-title" className="flex min-h-dvh snap-start snap-always flex-col justify-center py-8">
+        <h2 id="websites-title" className="text-center text-[clamp(2.5rem,8vw,5rem)] leading-tight font-semibold tracking-[-.065em]">
+          My Websites
+        </h2>
+        <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-6 sm:mt-16 sm:grid-cols-3 sm:gap-y-12">
+          {websites.map(({ name, repo, color, path }) => (
+            <li key={repo}>
+              <a href={`https://github.com/camilogomez17/${repo}`}
+                className="group flex flex-col items-center gap-3 rounded-xl py-2 text-center text-sm font-medium text-[#b9c2cc] hover:text-white">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke={color}
+                  strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"
+                  className="size-12 motion-safe:transition-transform motion-safe:group-hover:scale-110 sm:size-14">
+                  <path d={path} />
+                </svg>
+                {name}<span className="sr-only"> on GitHub</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }
