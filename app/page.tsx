@@ -27,7 +27,6 @@ const websites = [
   { name: "Blanco Mar Hotel", repo: "blanco-mar-hotel", href: "https://hotel-blanco-mar.vercel.app" },
   { name: "Golden Tree", repo: "golden-tree", href: "https://golden-tree-jewelry.vercel.app" },
   { name: "Nails and Beauty Spa", repo: "nails-and-beauty", href: "https://calle-82-nails-and-beauty-spa.vercel.app" },
-  { name: "Household", repo: "householdApp", href: "https://github.com/camilogomez17/householdApp" },
   { name: "Marcy Notebook", repo: "marcy-notebook", href: "https://marcy-notebook.vercel.app" },
 ];
 
