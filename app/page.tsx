@@ -90,12 +90,27 @@ const apps: Project[] = [
       </svg>
     ),
   },
+  {
+    name: "Atomic",
+    href: "https://github.com/camilogomez17/atomic",
+    icon: (
+      <svg aria-hidden="true" viewBox="0 0 56 56" fill="none" className="size-12 sm:size-14">
+        <rect width="56" height="56" rx="15" fill="#b8b4ff" />
+        <g stroke="#211d49" strokeWidth="2.2">
+          {[0, 60, 120].map(angle => (
+            <ellipse key={angle} cx="28" cy="28" rx="20" ry="8.5" transform={`rotate(${angle} 28 28)`} />
+          ))}
+        </g>
+        <circle cx="28" cy="28" r="4" fill="#211d49" />
+      </svg>
+    ),
+  },
 ];
 
 function ProjectGrid({ projects }: { projects: Project[] }) {
   return (
     <ul className={`mt-10 grid gap-x-3 gap-y-6 sm:mt-16 sm:gap-y-12 ${
-      projects.length === 1 ? "grid-cols-1" : "grid-cols-2 sm:grid-cols-3"
+      projects.length === 1 ? "grid-cols-1" : projects.length === 2 ? "mx-auto w-full max-w-md grid-cols-2" : "grid-cols-2 sm:grid-cols-3"
     }`}>
       {projects.map(({ name, repo, href, icon }) => (
         <li key={href}>
