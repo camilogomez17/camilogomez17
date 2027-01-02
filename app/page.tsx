@@ -23,12 +23,11 @@ const technologies = [
 ];
 
 const websites = [
-  { name: "Hotel Blue Three", repo: "hotelBlueThree" },
-  { name: "Blanco Mar Hotel", repo: "blanco-mar-hotel" },
-  { name: "Golden Tree", repo: "golden-tree" },
-  { name: "Nails and Beauty Spa", repo: "nails-and-beauty" },
-  { name: "Household", repo: "householdApp" },
-  { name: "Marcy Notebook", repo: "marcy-notebook" },
+  { name: "Hotel Blue Three", repo: "hotelBlueThree", href: "https://www.hotelbluethreechancay.com" },
+  { name: "Blanco Mar Hotel", repo: "blanco-mar-hotel", href: "https://hotel-blanco-mar.vercel.app" },
+  { name: "Golden Tree", repo: "golden-tree", href: "https://golden-tree-jewelry.vercel.app" },
+  { name: "Nails and Beauty Spa", repo: "nails-and-beauty", href: "https://calle-82-nails-and-beauty-spa.vercel.app" },
+  { name: "Marcy Notebook", repo: "marcy-notebook", href: "https://marcy-notebook.vercel.app" },
 ];
 
 export default function Home() {
@@ -83,9 +82,9 @@ export default function Home() {
           My Websites
         </h2>
         <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-6 sm:mt-16 sm:grid-cols-3 sm:gap-y-12">
-          {websites.map(({ name, repo }) => (
+          {websites.map(({ name, repo, href }) => (
             <li key={repo}>
-              <a href={`https://github.com/camilogomez17/${repo}`}
+              <a href={href} target="_blank" rel="noopener noreferrer"
                 className="group flex flex-col items-center gap-3 rounded-xl py-2 text-center text-sm font-medium text-[#b9c2cc] hover:text-white">
                 <img
                   src={`/projects/${repo}.svg`}
@@ -94,7 +93,7 @@ export default function Home() {
                   height="56"
                   className="size-12 object-contain motion-safe:transition-transform motion-safe:group-hover:scale-110 sm:size-14"
                 />
-                {name}<span className="sr-only"> on GitHub</span>
+                {name}<span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
           ))}
