@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#244c78"/>
+      <stop offset=".5" stop-color="#132d56"/>
+      <stop offset="1" stop-color="#08142c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2=".8">
+      <stop offset="0" stop-color="#92601d"/>
+      <stop offset=".24" stop-color="#edbf62"/>
+      <stop offset=".46" stop-color="#fff0b2"/>
+      <stop offset=".67" stop-color="#c99536"/>
+      <stop offset="1" stop-color="#815016"/>
+    </linearGradient>
+    <radialGradient id="orb" cx=".36" cy=".28" r=".75">
+      <stop offset="0" stop-color="#fff6cf"/>
+      <stop offset=".45" stop-color="#ebbc5d"/>
+      <stop offset=".8" stop-color="#a76a1b"/>
+      <stop offset="1" stop-color="#70420c"/>
+    </radialGradient>
+  </defs>
+  <!-- The navy and gold crown from the salon's existing brand mark. -->
+  <g transform="translate(3 14) scale(.092) translate(-310 -130)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M336 300
+      C373 333 406 373 433 365
+      C465 358 469 320 450 236
+      C493 304 523 340 550 327
+      C589 310 613 221 626 163
+      C640 221 664 310 702 327
+      C730 340 760 304 802 236
+      C783 320 788 358 820 365
+      C847 373 880 333 916 300
+      L825 475 Q626 430 427 475 Z"
+      fill="url(#navy)" stroke="#805016" stroke-width="20"/>
+    <path d="M336 300
+      C373 333 406 373 433 365
+      C465 358 469 320 450 236
+      C493 304 523 340 550 327
+      C589 310 613 221 626 163
+      C640 221 664 310 702 327
+      C730 340 760 304 802 236
+      C783 320 788 358 820 365
+      C847 373 880 333 916 300
+      L825 475 Q626 430 427 475 Z"
+      fill="none" stroke="url(#gold)" stroke-width="11"/>
+    <path d="M626 183 626 438 529 439 556 335 Q600 302 626 183Z" fill="#07152b" opacity=".48"/>
+    <path d="M802 253 750 451 664 439 699 340 Q748 349 802 253Z" fill="#08172f" opacity=".45"/>
+    <path d="M423 471 Q626 370 829 471 L811 504 Q626 429 441 504 Z"
+      fill="url(#gold)" stroke="#805016" stroke-width="12"/>
+    <path d="M441 504 Q626 441 811 504 Q813 516 796 516 Q626 506 456 516 Q440 516 441 504Z"
+      fill="#f1d28a" stroke="#a57225" stroke-width="9"/>
+    <path d="M438 474 Q626 386 814 474" fill="none" stroke="#fff0bc" stroke-width="7"/>
+    <g fill="url(#orb)" stroke="#8b5a19" stroke-width="8">
+      <circle cx="336" cy="300" r="27"/>
+      <circle cx="450" cy="236" r="29"/>
+      <circle cx="626" cy="163" r="33"/>
+      <circle cx="802" cy="236" r="29"/>
+      <circle cx="916" cy="300" r="27"/>
+    </g>
+  </g>
+</svg>

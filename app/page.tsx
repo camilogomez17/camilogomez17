@@ -23,18 +23,12 @@ const technologies = [
 ];
 
 const websites = [
-  { name: "Hotel Blue Three", repo: "hotelBlueThree", color: "#62baff",
-    path: "M4 21h16M6 21V4h12v17M10 21v-5h4v5M10 8h.5m3 0h.5M10 12h.5m3 0h.5" },
-  { name: "Blanco Mar Hotel", repo: "blanco-mar-hotel", color: "#64dfdf",
-    path: "M7 11a5 5 0 0 1 10 0M12 2v1M4 5l1 1m15-1-1 1M2 14q2.5-2 5 0t5 0 5 0 5 0M2 19q2.5-2 5 0t5 0 5 0 5 0" },
-  { name: "Golden Tree", repo: "golden-tree", color: "#f4c765",
-    path: "M12 21V10m-3 2 3 3 4-4M8 21h8M8 17a5 5 0 0 1-2-9 6 6 0 0 1 12 0 5 5 0 0 1-2 9" },
-  { name: "Nails and Beauty Spa", repo: "nails-and-beauty", color: "#f5a3c4",
-    path: "M12 19Q4 12 12 3q8 9 0 16ZM8.5 11Q6 9 2 9q0 11 10 11T22 9q-4 0-6.5 2" },
-  { name: "Household", repo: "householdApp", color: "#88e8b1",
-    path: "M2 11 12 2l10 9M5 9v12h14V9M10 21v-7h4v7" },
-  { name: "Marcy Notebook", repo: "marcy-notebook", color: "#c3a3ff",
-    path: "M5 3h15v18H5zM3 7h4m-4 5h4m-4 5h4M11 8h5m-5 4h3" },
+  { name: "Hotel Blue Three", repo: "hotelBlueThree" },
+  { name: "Blanco Mar Hotel", repo: "blanco-mar-hotel" },
+  { name: "Golden Tree", repo: "golden-tree" },
+  { name: "Nails and Beauty Spa", repo: "nails-and-beauty" },
+  { name: "Household", repo: "householdApp" },
+  { name: "Marcy Notebook", repo: "marcy-notebook" },
 ];
 
 export default function Home() {
@@ -80,19 +74,26 @@ export default function Home() {
         </a>
       </section>
       <section id="websites" aria-labelledby="websites-title" className="flex min-h-dvh snap-start snap-always flex-col justify-center py-8">
+        <a href="#portfolio" aria-label="Back to Camilo Gomez" className="mb-4 grid size-11 place-items-center self-center text-[#b9c2cc] hover:text-white">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="m5 15 7-7 7 7" />
+          </svg>
+        </a>
         <h2 id="websites-title" className="text-center text-[clamp(2.5rem,8vw,5rem)] leading-tight font-semibold tracking-[-.065em]">
           My Websites
         </h2>
         <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-6 sm:mt-16 sm:grid-cols-3 sm:gap-y-12">
-          {websites.map(({ name, repo, color, path }) => (
+          {websites.map(({ name, repo }) => (
             <li key={repo}>
               <a href={`https://github.com/camilogomez17/${repo}`}
                 className="group flex flex-col items-center gap-3 rounded-xl py-2 text-center text-sm font-medium text-[#b9c2cc] hover:text-white">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke={color}
-                  strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"
-                  className="size-12 motion-safe:transition-transform motion-safe:group-hover:scale-110 sm:size-14">
-                  <path d={path} />
-                </svg>
+                <img
+                  src={`/projects/${repo}.svg`}
+                  alt=""
+                  width="56"
+                  height="56"
+                  className="size-12 object-contain motion-safe:transition-transform motion-safe:group-hover:scale-110 sm:size-14"
+                />
                 {name}<span className="sr-only"> on GitHub</span>
               </a>
             </li>
